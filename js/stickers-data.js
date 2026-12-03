@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Nocturne - Built-in Sticker & Stamp Collection
  * Includes Kuromi stickers, gothic roses, moths, bats, celestial witchy charms, 
  * coquette ribbons, distressed stamps, and 3D wax seals.
@@ -9,6 +9,7 @@ const STICKER_CATEGORIES = [
   { id: 'kuromi', name: '💀 Kuromi & Sanrio (37 Stickers)', icon: '💀' },
   { id: 'seals', name: '🩸 Realistic Wax Seals (9 Seals)', icon: '🩸' },
   { id: 'gothic', name: '🕸️ Gothic Charms & Nyx', icon: '🕸️' },
+  { id: 'dreamy', name: '🌙 Dreamy & Music (44)', icon: '🌙' },
   { id: 'envelopes', name: '✉️ Interactive Envelopes', icon: '✉️' },
   { id: 'washi', name: '🎀 Purple & Black Washi Tape', icon: '🎀' },
   { id: 'roses', name: '🥀 Dark Flora & Roses', icon: '🥀' },
@@ -1716,6 +1717,942 @@ const STICKERS_DATA = [
   <div class="envelope-label">Click to unseal...</div>
 </div>`,
     isInteractiveEnvelope: true
+  },
+  {
+    id: "png-dreamy-s1-01_logo_top_left",
+    category: "dreamy",
+    name: "Dreamy: Logo Top Left",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "logo", "top", "left"],
+    img: "assets/stickers/dreamy/sheet_1/01_logo_top_left.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_1/01_logo_top_left.png" class="sticker-img-asset" alt="Dreamy: Logo Top Left" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s1-02_logo_top_center",
+    category: "dreamy",
+    name: "Dreamy: Logo Top Center",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "logo", "top", "center"],
+    img: "assets/stickers/dreamy/sheet_1/02_logo_top_center.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_1/02_logo_top_center.png" class="sticker-img-asset" alt="Dreamy: Logo Top Center" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s1-03_beach_square_top",
+    category: "dreamy",
+    name: "Dreamy: Beach Square Top",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "beach", "square", "top"],
+    img: "assets/stickers/dreamy/sheet_1/03_beach_square_top.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_1/03_beach_square_top.png" class="sticker-img-asset" alt="Dreamy: Beach Square Top" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s1-04_cigarettes_after_sex_text",
+    category: "dreamy",
+    name: "Dreamy: Cigarettes After Sex Text",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "cigarettes", "after", "sex", "text"],
+    img: "assets/stickers/dreamy/sheet_1/04_cigarettes_after_sex_text.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_1/04_cigarettes_after_sex_text.png" class="sticker-img-asset" alt="Dreamy: Cigarettes After Sex Text" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s1-05_album_square_left",
+    category: "dreamy",
+    name: "Dreamy: Album Square Left",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "album", "square", "left"],
+    img: "assets/stickers/dreamy/sheet_1/05_album_square_left.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_1/05_album_square_left.png" class="sticker-img-asset" alt="Dreamy: Album Square Left" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s1-06_album_square_right",
+    category: "dreamy",
+    name: "Dreamy: Album Square Right",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "album", "square", "right"],
+    img: "assets/stickers/dreamy/sheet_1/06_album_square_right.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_1/06_album_square_right.png" class="sticker-img-asset" alt="Dreamy: Album Square Right" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s1-07_moon_and_sparkles",
+    category: "dreamy",
+    name: "Dreamy: Moon And Sparkles",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "moon", "and", "sparkles"],
+    img: "assets/stickers/dreamy/sheet_1/07_moon_and_sparkles.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_1/07_moon_and_sparkles.png" class="sticker-img-asset" alt="Dreamy: Moon And Sparkles" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s1-08_cigarettes_after_sex_black_label",
+    category: "dreamy",
+    name: "Dreamy: Cigarettes After Sex Black Label",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "cigarettes", "after", "sex", "black", "label"],
+    img: "assets/stickers/dreamy/sheet_1/08_cigarettes_after_sex_black_label.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_1/08_cigarettes_after_sex_black_label.png" class="sticker-img-asset" alt="Dreamy: Cigarettes After Sex Black Label" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s1-09_sparkle_cluster_left",
+    category: "dreamy",
+    name: "Dreamy: Sparkle Cluster Left",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "sparkle", "cluster", "left"],
+    img: "assets/stickers/dreamy/sheet_1/09_sparkle_cluster_left.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_1/09_sparkle_cluster_left.png" class="sticker-img-asset" alt="Dreamy: Sparkle Cluster Left" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s1-10_flower_left",
+    category: "dreamy",
+    name: "Dreamy: Flower Left",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "flower", "left"],
+    img: "assets/stickers/dreamy/sheet_1/10_flower_left.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_1/10_flower_left.png" class="sticker-img-asset" alt="Dreamy: Flower Left" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s1-11_logo_middle_left",
+    category: "dreamy",
+    name: "Dreamy: Logo Middle Left",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "logo", "middle", "left"],
+    img: "assets/stickers/dreamy/sheet_1/11_logo_middle_left.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_1/11_logo_middle_left.png" class="sticker-img-asset" alt="Dreamy: Logo Middle Left" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s1-12_logo_middle_right",
+    category: "dreamy",
+    name: "Dreamy: Logo Middle Right",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "logo", "middle", "right"],
+    img: "assets/stickers/dreamy/sheet_1/12_logo_middle_right.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_1/12_logo_middle_right.png" class="sticker-img-asset" alt="Dreamy: Logo Middle Right" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s1-13_vinyl_album_right",
+    category: "dreamy",
+    name: "Dreamy: Vinyl Album Right",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "vinyl", "album", "right"],
+    img: "assets/stickers/dreamy/sheet_1/13_vinyl_album_right.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_1/13_vinyl_album_right.png" class="sticker-img-asset" alt="Dreamy: Vinyl Album Right" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s1-14_vinyl_album_left",
+    category: "dreamy",
+    name: "Dreamy: Vinyl Album Left",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "vinyl", "album", "left"],
+    img: "assets/stickers/dreamy/sheet_1/14_vinyl_album_left.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_1/14_vinyl_album_left.png" class="sticker-img-asset" alt="Dreamy: Vinyl Album Left" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s1-15_album_square_middle",
+    category: "dreamy",
+    name: "Dreamy: Album Square Middle",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "album", "square", "middle"],
+    img: "assets/stickers/dreamy/sheet_1/15_album_square_middle.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_1/15_album_square_middle.png" class="sticker-img-asset" alt="Dreamy: Album Square Middle" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s1-16_beach_circle_middle",
+    category: "dreamy",
+    name: "Dreamy: Beach Circle Middle",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "beach", "circle", "middle"],
+    img: "assets/stickers/dreamy/sheet_1/16_beach_circle_middle.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_1/16_beach_circle_middle.png" class="sticker-img-asset" alt="Dreamy: Beach Circle Middle" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s1-17_beach_circle_bottom_left",
+    category: "dreamy",
+    name: "Dreamy: Beach Circle Bottom Left",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "beach", "circle", "bottom", "left"],
+    img: "assets/stickers/dreamy/sheet_1/17_beach_circle_bottom_left.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_1/17_beach_circle_bottom_left.png" class="sticker-img-asset" alt="Dreamy: Beach Circle Bottom Left" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s1-18_logo_bottom",
+    category: "dreamy",
+    name: "Dreamy: Logo Bottom",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "logo", "bottom"],
+    img: "assets/stickers/dreamy/sheet_1/18_logo_bottom.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_1/18_logo_bottom.png" class="sticker-img-asset" alt="Dreamy: Logo Bottom" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s1-19_sparkles_bottom_right",
+    category: "dreamy",
+    name: "Dreamy: Sparkles Bottom Right",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "sparkles", "bottom", "right"],
+    img: "assets/stickers/dreamy/sheet_1/19_sparkles_bottom_right.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_1/19_sparkles_bottom_right.png" class="sticker-img-asset" alt="Dreamy: Sparkles Bottom Right" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s1-20_sparkles_bottom_left",
+    category: "dreamy",
+    name: "Dreamy: Sparkles Bottom Left",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "sparkles", "bottom", "left"],
+    img: "assets/stickers/dreamy/sheet_1/20_sparkles_bottom_left.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_1/20_sparkles_bottom_left.png" class="sticker-img-asset" alt="Dreamy: Sparkles Bottom Left" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s2-01_flower_large_top_left",
+    category: "dreamy",
+    name: "Dreamy: Flower Large Top Left",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "flower", "large", "top", "left"],
+    img: "assets/stickers/dreamy/sheet_2/01_flower_large_top_left.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_2/01_flower_large_top_left.png" class="sticker-img-asset" alt="Dreamy: Flower Large Top Left" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s2-02_flower_small_top",
+    category: "dreamy",
+    name: "Dreamy: Flower Small Top",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "flower", "small", "top"],
+    img: "assets/stickers/dreamy/sheet_2/02_flower_small_top.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_2/02_flower_small_top.png" class="sticker-img-asset" alt="Dreamy: Flower Small Top" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s2-03_cry_moon",
+    category: "dreamy",
+    name: "Dreamy: Cry Moon",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "cry", "moon"],
+    img: "assets/stickers/dreamy/sheet_2/03_cry_moon.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_2/03_cry_moon.png" class="sticker-img-asset" alt="Dreamy: Cry Moon" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s2-04_bat_moon",
+    category: "dreamy",
+    name: "Dreamy: Bat Moon",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "bat", "moon"],
+    img: "assets/stickers/dreamy/sheet_2/04_bat_moon.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_2/04_bat_moon.png" class="sticker-img-asset" alt="Dreamy: Bat Moon" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s2-05_cloud_left",
+    category: "dreamy",
+    name: "Dreamy: Cloud Left",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "cloud", "left"],
+    img: "assets/stickers/dreamy/sheet_2/05_cloud_left.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_2/05_cloud_left.png" class="sticker-img-asset" alt="Dreamy: Cloud Left" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s2-06_starry_sky_square",
+    category: "dreamy",
+    name: "Dreamy: Starry Sky Square",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "starry", "sky", "square"],
+    img: "assets/stickers/dreamy/sheet_2/06_starry_sky_square.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_2/06_starry_sky_square.png" class="sticker-img-asset" alt="Dreamy: Starry Sky Square" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s2-07_spotify_bar_top",
+    category: "dreamy",
+    name: "Dreamy: Spotify Bar Top",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "spotify", "bar", "top"],
+    img: "assets/stickers/dreamy/sheet_2/07_spotify_bar_top.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_2/07_spotify_bar_top.png" class="sticker-img-asset" alt="Dreamy: Spotify Bar Top" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s2-08_roses_and_clouds",
+    category: "dreamy",
+    name: "Dreamy: Roses And Clouds",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "roses", "and", "clouds"],
+    img: "assets/stickers/dreamy/sheet_2/08_roses_and_clouds.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_2/08_roses_and_clouds.png" class="sticker-img-asset" alt="Dreamy: Roses And Clouds" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s2-09_black_envelope",
+    category: "dreamy",
+    name: "Dreamy: Black Envelope",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "black", "envelope"],
+    img: "assets/stickers/dreamy/sheet_2/09_black_envelope.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_2/09_black_envelope.png" class="sticker-img-asset" alt="Dreamy: Black Envelope" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s2-10_candle_left",
+    category: "dreamy",
+    name: "Dreamy: Candle Left",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "candle", "left"],
+    img: "assets/stickers/dreamy/sheet_2/10_candle_left.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_2/10_candle_left.png" class="sticker-img-asset" alt="Dreamy: Candle Left" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s2-11_chase_atlantic_sticker",
+    category: "dreamy",
+    name: "Dreamy: Chase Atlantic Sticker",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "chase", "atlantic", "sticker"],
+    img: "assets/stickers/dreamy/sheet_2/11_chase_atlantic_sticker.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_2/11_chase_atlantic_sticker.png" class="sticker-img-asset" alt="Dreamy: Chase Atlantic Sticker" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s2-12_cloud_center",
+    category: "dreamy",
+    name: "Dreamy: Cloud Center",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "cloud", "center"],
+    img: "assets/stickers/dreamy/sheet_2/12_cloud_center.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_2/12_cloud_center.png" class="sticker-img-asset" alt="Dreamy: Cloud Center" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s2-13_neighbourhood_sweater_weather",
+    category: "dreamy",
+    name: "Dreamy: Neighbourhood Sweater Weather",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "neighbourhood", "sweater", "weather"],
+    img: "assets/stickers/dreamy/sheet_2/13_neighbourhood_sweater_weather.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_2/13_neighbourhood_sweater_weather.png" class="sticker-img-asset" alt="Dreamy: Neighbourhood Sweater Weather" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s2-14_candle_right",
+    category: "dreamy",
+    name: "Dreamy: Candle Right",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "candle", "right"],
+    img: "assets/stickers/dreamy/sheet_2/14_candle_right.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_2/14_candle_right.png" class="sticker-img-asset" alt="Dreamy: Candle Right" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s2-15_star_cluster_left",
+    category: "dreamy",
+    name: "Dreamy: Star Cluster Left",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "star", "cluster", "left"],
+    img: "assets/stickers/dreamy/sheet_2/15_star_cluster_left.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_2/15_star_cluster_left.png" class="sticker-img-asset" alt="Dreamy: Star Cluster Left" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s2-16_red_envelope_middle",
+    category: "dreamy",
+    name: "Dreamy: Red Envelope Middle",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "red", "envelope", "middle"],
+    img: "assets/stickers/dreamy/sheet_2/16_red_envelope_middle.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_2/16_red_envelope_middle.png" class="sticker-img-asset" alt="Dreamy: Red Envelope Middle" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s2-17_record_round_sticker",
+    category: "dreamy",
+    name: "Dreamy: Record Round Sticker",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "record", "round", "sticker"],
+    img: "assets/stickers/dreamy/sheet_2/17_record_round_sticker.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_2/17_record_round_sticker.png" class="sticker-img-asset" alt="Dreamy: Record Round Sticker" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s2-18_spotify_bar_middle",
+    category: "dreamy",
+    name: "Dreamy: Spotify Bar Middle",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "spotify", "bar", "middle"],
+    img: "assets/stickers/dreamy/sheet_2/18_spotify_bar_middle.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_2/18_spotify_bar_middle.png" class="sticker-img-asset" alt="Dreamy: Spotify Bar Middle" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s2-19_flower_right",
+    category: "dreamy",
+    name: "Dreamy: Flower Right",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "flower", "right"],
+    img: "assets/stickers/dreamy/sheet_2/19_flower_right.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_2/19_flower_right.png" class="sticker-img-asset" alt="Dreamy: Flower Right" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s2-20_star_cluster_right",
+    category: "dreamy",
+    name: "Dreamy: Star Cluster Right",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "star", "cluster", "right"],
+    img: "assets/stickers/dreamy/sheet_2/20_star_cluster_right.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_2/20_star_cluster_right.png" class="sticker-img-asset" alt="Dreamy: Star Cluster Right" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s2-21_red_envelope_bottom_left",
+    category: "dreamy",
+    name: "Dreamy: Red Envelope Bottom Left",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "red", "envelope", "bottom", "left"],
+    img: "assets/stickers/dreamy/sheet_2/21_red_envelope_bottom_left.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_2/21_red_envelope_bottom_left.png" class="sticker-img-asset" alt="Dreamy: Red Envelope Bottom Left" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s2-22_flower_bottom_middle",
+    category: "dreamy",
+    name: "Dreamy: Flower Bottom Middle",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "flower", "bottom", "middle"],
+    img: "assets/stickers/dreamy/sheet_2/22_flower_bottom_middle.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_2/22_flower_bottom_middle.png" class="sticker-img-asset" alt="Dreamy: Flower Bottom Middle" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s2-23_candle_bottom",
+    category: "dreamy",
+    name: "Dreamy: Candle Bottom",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "candle", "bottom"],
+    img: "assets/stickers/dreamy/sheet_2/23_candle_bottom.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_2/23_candle_bottom.png" class="sticker-img-asset" alt="Dreamy: Candle Bottom" draggable="false" />`
+  },
+  {
+    id: "png-dreamy-s2-24_joji_love_you_less",
+    category: "dreamy",
+    name: "Dreamy: Joji Love You Less",
+    tags: ["dreamy", "music", "aesthetic", "vintage", "dark", "joji", "love", "you", "less"],
+    img: "assets/stickers/dreamy/sheet_2/24_joji_love_you_less.png",
+    svg: `<img src="assets/stickers/dreamy/sheet_2/24_joji_love_you_less.png" class="sticker-img-asset" alt="Dreamy: Joji Love You Less" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-01",
+    category: "gothic",
+    name: "Gothic Journal #01",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_01.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_01.png" class="sticker-img-asset" alt="Gothic Journal #01" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-02",
+    category: "gothic",
+    name: "Gothic Journal #02",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_02.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_02.png" class="sticker-img-asset" alt="Gothic Journal #02" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-03",
+    category: "gothic",
+    name: "Gothic Journal #03",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_03.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_03.png" class="sticker-img-asset" alt="Gothic Journal #03" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-04",
+    category: "gothic",
+    name: "Gothic Journal #04",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_04.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_04.png" class="sticker-img-asset" alt="Gothic Journal #04" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-05",
+    category: "gothic",
+    name: "Gothic Journal #05",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_05.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_05.png" class="sticker-img-asset" alt="Gothic Journal #05" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-06",
+    category: "gothic",
+    name: "Gothic Journal #06",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_06.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_06.png" class="sticker-img-asset" alt="Gothic Journal #06" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-07",
+    category: "gothic",
+    name: "Gothic Journal #07",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_07.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_07.png" class="sticker-img-asset" alt="Gothic Journal #07" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-08",
+    category: "gothic",
+    name: "Gothic Journal #08",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_08.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_08.png" class="sticker-img-asset" alt="Gothic Journal #08" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-09",
+    category: "gothic",
+    name: "Gothic Journal #09",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_09.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_09.png" class="sticker-img-asset" alt="Gothic Journal #09" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-10",
+    category: "gothic",
+    name: "Gothic Journal #10",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_10.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_10.png" class="sticker-img-asset" alt="Gothic Journal #10" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-11",
+    category: "gothic",
+    name: "Gothic Journal #11",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_11.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_11.png" class="sticker-img-asset" alt="Gothic Journal #11" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-12",
+    category: "gothic",
+    name: "Gothic Journal #12",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_12.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_12.png" class="sticker-img-asset" alt="Gothic Journal #12" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-13",
+    category: "gothic",
+    name: "Gothic Journal #13",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_13.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_13.png" class="sticker-img-asset" alt="Gothic Journal #13" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-14",
+    category: "gothic",
+    name: "Gothic Journal #14",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_14.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_14.png" class="sticker-img-asset" alt="Gothic Journal #14" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-15",
+    category: "gothic",
+    name: "Gothic Journal #15",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_15.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_15.png" class="sticker-img-asset" alt="Gothic Journal #15" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-16",
+    category: "gothic",
+    name: "Gothic Journal #16",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_16.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_16.png" class="sticker-img-asset" alt="Gothic Journal #16" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-17",
+    category: "gothic",
+    name: "Gothic Journal #17",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_17.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_17.png" class="sticker-img-asset" alt="Gothic Journal #17" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-18",
+    category: "gothic",
+    name: "Gothic Journal #18",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_18.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_18.png" class="sticker-img-asset" alt="Gothic Journal #18" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-19",
+    category: "gothic",
+    name: "Gothic Journal #19",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_19.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_19.png" class="sticker-img-asset" alt="Gothic Journal #19" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-20",
+    category: "gothic",
+    name: "Gothic Journal #20",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_20.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_20.png" class="sticker-img-asset" alt="Gothic Journal #20" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-21",
+    category: "gothic",
+    name: "Gothic Journal #21",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_21.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_21.png" class="sticker-img-asset" alt="Gothic Journal #21" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-22",
+    category: "gothic",
+    name: "Gothic Journal #22",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_22.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_22.png" class="sticker-img-asset" alt="Gothic Journal #22" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-23",
+    category: "gothic",
+    name: "Gothic Journal #23",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_23.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_23.png" class="sticker-img-asset" alt="Gothic Journal #23" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-24",
+    category: "gothic",
+    name: "Gothic Journal #24",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_24.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_24.png" class="sticker-img-asset" alt="Gothic Journal #24" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-25",
+    category: "gothic",
+    name: "Gothic Journal #25",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_25.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_25.png" class="sticker-img-asset" alt="Gothic Journal #25" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-26",
+    category: "gothic",
+    name: "Gothic Journal #26",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_26.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_26.png" class="sticker-img-asset" alt="Gothic Journal #26" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-27",
+    category: "gothic",
+    name: "Gothic Journal #27",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_27.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_27.png" class="sticker-img-asset" alt="Gothic Journal #27" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-28",
+    category: "gothic",
+    name: "Gothic Journal #28",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_28.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_28.png" class="sticker-img-asset" alt="Gothic Journal #28" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-29",
+    category: "gothic",
+    name: "Gothic Journal #29",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_29.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_29.png" class="sticker-img-asset" alt="Gothic Journal #29" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-30",
+    category: "gothic",
+    name: "Gothic Journal #30",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_30.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_30.png" class="sticker-img-asset" alt="Gothic Journal #30" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-31",
+    category: "gothic",
+    name: "Gothic Journal #31",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_31.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_31.png" class="sticker-img-asset" alt="Gothic Journal #31" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-32",
+    category: "gothic",
+    name: "Gothic Journal #32",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_32.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_32.png" class="sticker-img-asset" alt="Gothic Journal #32" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-33",
+    category: "gothic",
+    name: "Gothic Journal #33",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_33.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_33.png" class="sticker-img-asset" alt="Gothic Journal #33" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-34",
+    category: "gothic",
+    name: "Gothic Journal #34",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_34.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_34.png" class="sticker-img-asset" alt="Gothic Journal #34" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-35",
+    category: "gothic",
+    name: "Gothic Journal #35",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_35.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_35.png" class="sticker-img-asset" alt="Gothic Journal #35" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-36",
+    category: "gothic",
+    name: "Gothic Journal #36",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_36.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_36.png" class="sticker-img-asset" alt="Gothic Journal #36" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-37",
+    category: "gothic",
+    name: "Gothic Journal #37",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_37.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_37.png" class="sticker-img-asset" alt="Gothic Journal #37" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-38",
+    category: "gothic",
+    name: "Gothic Journal #38",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_38.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_38.png" class="sticker-img-asset" alt="Gothic Journal #38" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-39",
+    category: "gothic",
+    name: "Gothic Journal #39",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_39.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_39.png" class="sticker-img-asset" alt="Gothic Journal #39" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-40",
+    category: "gothic",
+    name: "Gothic Journal #40",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_40.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_40.png" class="sticker-img-asset" alt="Gothic Journal #40" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-41",
+    category: "gothic",
+    name: "Gothic Journal #41",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_41.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_41.png" class="sticker-img-asset" alt="Gothic Journal #41" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-42",
+    category: "gothic",
+    name: "Gothic Journal #42",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_42.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_42.png" class="sticker-img-asset" alt="Gothic Journal #42" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-43",
+    category: "gothic",
+    name: "Gothic Journal #43",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_43.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_43.png" class="sticker-img-asset" alt="Gothic Journal #43" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-44",
+    category: "gothic",
+    name: "Gothic Journal #44",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_44.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_44.png" class="sticker-img-asset" alt="Gothic Journal #44" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-45",
+    category: "gothic",
+    name: "Gothic Journal #45",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_45.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_45.png" class="sticker-img-asset" alt="Gothic Journal #45" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-46",
+    category: "gothic",
+    name: "Gothic Journal #46",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_46.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_46.png" class="sticker-img-asset" alt="Gothic Journal #46" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-47",
+    category: "gothic",
+    name: "Gothic Journal #47",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_47.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_47.png" class="sticker-img-asset" alt="Gothic Journal #47" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-48",
+    category: "gothic",
+    name: "Gothic Journal #48",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_48.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_48.png" class="sticker-img-asset" alt="Gothic Journal #48" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-49",
+    category: "gothic",
+    name: "Gothic Journal #49",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_49.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_49.png" class="sticker-img-asset" alt="Gothic Journal #49" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-50",
+    category: "gothic",
+    name: "Gothic Journal #50",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_50.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_50.png" class="sticker-img-asset" alt="Gothic Journal #50" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-51",
+    category: "gothic",
+    name: "Gothic Journal #51",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_51.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_51.png" class="sticker-img-asset" alt="Gothic Journal #51" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-52",
+    category: "gothic",
+    name: "Gothic Journal #52",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_52.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_52.png" class="sticker-img-asset" alt="Gothic Journal #52" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-53",
+    category: "gothic",
+    name: "Gothic Journal #53",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_53.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_53.png" class="sticker-img-asset" alt="Gothic Journal #53" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-54",
+    category: "gothic",
+    name: "Gothic Journal #54",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_54.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_54.png" class="sticker-img-asset" alt="Gothic Journal #54" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-55",
+    category: "gothic",
+    name: "Gothic Journal #55",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_55.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_55.png" class="sticker-img-asset" alt="Gothic Journal #55" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-56",
+    category: "gothic",
+    name: "Gothic Journal #56",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_56.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_56.png" class="sticker-img-asset" alt="Gothic Journal #56" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-57",
+    category: "gothic",
+    name: "Gothic Journal #57",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_57.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_57.png" class="sticker-img-asset" alt="Gothic Journal #57" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-58",
+    category: "gothic",
+    name: "Gothic Journal #58",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_58.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_58.png" class="sticker-img-asset" alt="Gothic Journal #58" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-59",
+    category: "gothic",
+    name: "Gothic Journal #59",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_59.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_59.png" class="sticker-img-asset" alt="Gothic Journal #59" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-60",
+    category: "gothic",
+    name: "Gothic Journal #60",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_60.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_60.png" class="sticker-img-asset" alt="Gothic Journal #60" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-61",
+    category: "gothic",
+    name: "Gothic Journal #61",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_61.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_61.png" class="sticker-img-asset" alt="Gothic Journal #61" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-62",
+    category: "gothic",
+    name: "Gothic Journal #62",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_62.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_62.png" class="sticker-img-asset" alt="Gothic Journal #62" draggable="false" />`
+  },
+  {
+    id: "png-goth-journal-63",
+    category: "gothic",
+    name: "Gothic Journal #63",
+    tags: ["gothic", "journal", "aesthetic", "vintage", "dark", "charms"],
+    img: "assets/stickers/gothic_journal/gothic_journal_sticker_63.png",
+    svg: `<img src="assets/stickers/gothic_journal/gothic_journal_sticker_63.png" class="sticker-img-asset" alt="Gothic Journal #63" draggable="false" />`
+  },
+  {
+    id: "png-goth-floral-01",
+    category: "roses",
+    name: "Gothic Flora #01",
+    tags: ["gothic", "floral", "roses", "dark flora", "botanical", "flowers"],
+    img: "assets/stickers/gothic_floral/gothic_sticker_01.png",
+    svg: `<img src="assets/stickers/gothic_floral/gothic_sticker_01.png" class="sticker-img-asset" alt="Gothic Flora #01" draggable="false" />`
+  },
+  {
+    id: "png-goth-floral-02",
+    category: "roses",
+    name: "Gothic Flora #02",
+    tags: ["gothic", "floral", "roses", "dark flora", "botanical", "flowers"],
+    img: "assets/stickers/gothic_floral/gothic_sticker_02.png",
+    svg: `<img src="assets/stickers/gothic_floral/gothic_sticker_02.png" class="sticker-img-asset" alt="Gothic Flora #02" draggable="false" />`
+  },
+  {
+    id: "png-goth-floral-03",
+    category: "roses",
+    name: "Gothic Flora #03",
+    tags: ["gothic", "floral", "roses", "dark flora", "botanical", "flowers"],
+    img: "assets/stickers/gothic_floral/gothic_sticker_03.png",
+    svg: `<img src="assets/stickers/gothic_floral/gothic_sticker_03.png" class="sticker-img-asset" alt="Gothic Flora #03" draggable="false" />`
+  },
+  {
+    id: "png-goth-floral-04",
+    category: "roses",
+    name: "Gothic Flora #04",
+    tags: ["gothic", "floral", "roses", "dark flora", "botanical", "flowers"],
+    img: "assets/stickers/gothic_floral/gothic_sticker_04.png",
+    svg: `<img src="assets/stickers/gothic_floral/gothic_sticker_04.png" class="sticker-img-asset" alt="Gothic Flora #04" draggable="false" />`
+  },
+  {
+    id: "png-goth-floral-05",
+    category: "roses",
+    name: "Gothic Flora #05",
+    tags: ["gothic", "floral", "roses", "dark flora", "botanical", "flowers"],
+    img: "assets/stickers/gothic_floral/gothic_sticker_05.png",
+    svg: `<img src="assets/stickers/gothic_floral/gothic_sticker_05.png" class="sticker-img-asset" alt="Gothic Flora #05" draggable="false" />`
+  },
+  {
+    id: "png-goth-floral-06",
+    category: "roses",
+    name: "Gothic Flora #06",
+    tags: ["gothic", "floral", "roses", "dark flora", "botanical", "flowers"],
+    img: "assets/stickers/gothic_floral/gothic_sticker_06.png",
+    svg: `<img src="assets/stickers/gothic_floral/gothic_sticker_06.png" class="sticker-img-asset" alt="Gothic Flora #06" draggable="false" />`
+  },
+  {
+    id: "png-goth-floral-07",
+    category: "roses",
+    name: "Gothic Flora #07",
+    tags: ["gothic", "floral", "roses", "dark flora", "botanical", "flowers"],
+    img: "assets/stickers/gothic_floral/gothic_sticker_07.png",
+    svg: `<img src="assets/stickers/gothic_floral/gothic_sticker_07.png" class="sticker-img-asset" alt="Gothic Flora #07" draggable="false" />`
+  },
+  {
+    id: "png-goth-floral-08",
+    category: "roses",
+    name: "Gothic Flora #08",
+    tags: ["gothic", "floral", "roses", "dark flora", "botanical", "flowers"],
+    img: "assets/stickers/gothic_floral/gothic_sticker_08.png",
+    svg: `<img src="assets/stickers/gothic_floral/gothic_sticker_08.png" class="sticker-img-asset" alt="Gothic Flora #08" draggable="false" />`
+  },
+  {
+    id: "png-goth-floral-09",
+    category: "roses",
+    name: "Gothic Flora #09",
+    tags: ["gothic", "floral", "roses", "dark flora", "botanical", "flowers"],
+    img: "assets/stickers/gothic_floral/gothic_sticker_09.png",
+    svg: `<img src="assets/stickers/gothic_floral/gothic_sticker_09.png" class="sticker-img-asset" alt="Gothic Flora #09" draggable="false" />`
+  },
+  {
+    id: "png-goth-floral-10",
+    category: "roses",
+    name: "Gothic Flora #10",
+    tags: ["gothic", "floral", "roses", "dark flora", "botanical", "flowers"],
+    img: "assets/stickers/gothic_floral/gothic_sticker_10.png",
+    svg: `<img src="assets/stickers/gothic_floral/gothic_sticker_10.png" class="sticker-img-asset" alt="Gothic Flora #10" draggable="false" />`
   }
 ];
 
