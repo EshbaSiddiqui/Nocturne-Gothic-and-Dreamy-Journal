@@ -7,13 +7,13 @@
   <meta name="description" content="A gothic, dreamy, dark-purple and black digital diary to write about your daily life, decorate pages, add stickers and wax seals, and collect memories.">
 
   <!-- Gothic & Aesthetic Stylesheets -->
-  <link rel="stylesheet" href="css/theme.css?v=2.5">
-  <link rel="stylesheet" href="css/style.css?v=2.5">
-  <link rel="stylesheet" href="css/editor.css?v=2.5">
-  <link rel="stylesheet" href="css/stickers.css?v=2.5">
-  <link rel="stylesheet" href="css/scrapbook.css?v=2.5">
-  <link rel="stylesheet" href="css/calendar.css?v=2.5">
-  <link rel="stylesheet" href="css/lock.css?v=2.5">
+  <link rel="stylesheet" href="css/theme.css?v=2.6">
+  <link rel="stylesheet" href="css/style.css?v=2.6">
+  <link rel="stylesheet" href="css/editor.css?v=2.6">
+  <link rel="stylesheet" href="css/stickers.css?v=2.6">
+  <link rel="stylesheet" href="css/scrapbook.css?v=2.6">
+  <link rel="stylesheet" href="css/calendar.css?v=2.6">
+  <link rel="stylesheet" href="css/lock.css?v=2.6">
 </head>
 <body class="theme-royal-plum lace-subtle-overlay">
 
@@ -687,15 +687,15 @@
   <div id="app-toast-notification" class="app-toast-notification">Whispering changes...</div>
 
   <!-- Application Logic Modules -->
-  <script src="js/stickers-data.js?v=2.5"></script>
-  <script src="js/db.js?v=2.5"></script>
-  <script src="js/audio.js?v=2.5"></script>
-  <script src="js/moon.js?v=2.5"></script>
-  <script src="js/editor.js?v=2.5"></script>
-  <script src="js/scrapbook.js?v=2.5"></script>
-  <script src="js/calendar.js?v=2.5"></script>
-  <script src="js/future-vault.js?v=2.5"></script>
-  <script src="js/app.js?v=2.5"></script>
+  <script src="js/stickers-data.js?v=2.6"></script>
+  <script src="js/db.js?v=2.6"></script>
+  <script src="js/audio.js?v=2.6"></script>
+  <script src="js/moon.js?v=2.6"></script>
+  <script src="js/editor.js?v=2.6"></script>
+  <script src="js/scrapbook.js?v=2.6"></script>
+  <script src="js/calendar.js?v=2.6"></script>
+  <script src="js/future-vault.js?v=2.6"></script>
+  <script src="js/app.js?v=2.6"></script>
 
   <!-- ================= MULTI-USER SANCTUARY SWITCHER MODAL ================= -->
   <div id="user-sanctuary-modal" class="gothic-modal-backdrop">
@@ -759,12 +759,14 @@
     </div>
     <div class="music-player-body">
       <div class="music-url-row">
-        <input type="text" id="music-embed-url-input" class="gothic-text-input music-url-input" placeholder="Paste Spotify, YouTube, or SoundCloud link..." />
-        <button id="btn-music-load" class="gothic-btn btn-xs" title="Load &amp; Play">▶</button>
+        <input type="text" id="music-embed-url-input" class="gothic-text-input music-url-input" placeholder="Paste YouTube or SoundCloud link..." />
+        <button id="btn-music-load" class="gothic-btn btn-xs" title="Load &amp; Play Link">▶</button>
+        <label for="music-file-upload" class="gothic-btn btn-xs btn-outline" style="cursor: pointer; margin: 0;" title="Upload MP3 / Audio File">📁</label>
+        <input type="file" id="music-file-upload" accept="audio/*" style="display: none;" />
         <button id="btn-music-stop" class="gothic-btn btn-xs btn-outline" title="Stop">⏹</button>
       </div>
       <div id="music-embed-container" class="music-embed-container">
-        <div class="music-empty-hint">Paste a Spotify playlist/track, YouTube, or SoundCloud link and press ▶</div>
+        <div class="music-empty-hint">Paste a YouTube / SoundCloud link and press ▶, or click 📁 to upload your own MP3</div>
       </div>
     </div>
   </div>

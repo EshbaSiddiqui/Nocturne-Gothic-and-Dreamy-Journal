@@ -1154,6 +1154,7 @@ NocturneApp.prototype.initMusicPlayer = function() {
   const urlInput = document.getElementById('music-embed-url-input');
   const loadBtn = document.getElementById('btn-music-load');
   const stopBtn = document.getElementById('btn-music-stop');
+  const fileInput = document.getElementById('music-file-upload');
   const container = document.getElementById('music-embed-container');
 
   if (!toggleBtn || !panel || !urlInput || !loadBtn || !container) return;
@@ -1161,6 +1162,47 @@ NocturneApp.prototype.initMusicPlayer = function() {
   const STORAGE_KEY = 'nocturne_music_embed_url';
   const savedUrl = localStorage.getItem(STORAGE_KEY) || '';
   if (savedUrl) urlInput.value = savedUrl;
+
+  let currentBlobUrl = null;
+
+  // Tiny self-contained IndexedDB store for uploaded local audio files
+  const openMusicDB = () => new Promise((resolve, reject) => {
+    const req = indexedDB.open('NocturneMusicDB', 1);
+    req.onupgradeneeded = () => req.result.createObjectStore('tracks');
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+
+  const saveLocalTrack = async (file) => {
+    try {
+      const db = await openMusicDB();
+      const tx = db.transaction('tracks', 'readwrite');
+      tx.objectStore('tracks').put({ name: file.name, blob: file }, 'current');
+    } catch (e) { console.warn('Could not cache audio file:', e); }
+  };
+
+  const loadSavedLocalTrack = async () => {
+    try {
+      const db = await openMusicDB();
+      return await new Promise((resolve) => {
+        const req = db.transaction('tracks', 'readonly').objectStore('tracks').get('current');
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    } catch (e) { return null; }
+  };
+
+  const renderLocalAudio = (name, blob, autoPlay = true) => {
+    if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+    currentBlobUrl = URL.createObjectURL(blob);
+    container.innerHTML = `
+      <div class="music-local-player">
+        <div class="music-local-title">🎵 ${name.replace(/</g, '&lt;')}</div>
+        <audio id="nocturne-local-audio" controls loop ${autoPlay ? 'autoplay' : ''} src="${currentBlobUrl}"></audio>
+      </div>
+    `;
+    if (autoPlay) toggleBtn.classList.add('active');
+  };
 
   const parseEmbedUrl = (raw) => {
     const trimmed = (raw || '').trim();
@@ -1204,9 +1246,32 @@ NocturneApp.prototype.initMusicPlayer = function() {
   };
 
   const stopTrack = () => {
-    container.innerHTML = `<div class="music-empty-hint">Paste a YouTube, Spotify, or SoundCloud link (e.g. Still With You or a playlist) and press ▶</div>`;
+    if (currentBlobUrl) {
+      URL.revokeObjectURL(currentBlobUrl);
+      currentBlobUrl = null;
+    }
+    container.innerHTML = `<div class="music-empty-hint">Paste a YouTube / SoundCloud link and press ▶, or click 📁 to upload your own MP3</div>`;
     toggleBtn.classList.remove('active');
   };
+
+  if (fileInput) {
+    fileInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      await saveLocalTrack(file);
+      renderLocalAudio(file.name, file, true);
+      panel.classList.remove('minimized');
+      this.showNotification(`Playing ${file.name} ✦`);
+      e.target.value = '';
+    });
+  }
+
+  // Restore previously uploaded local MP3 (paused until user clicks play) if no URL is loaded
+  loadSavedLocalTrack().then((saved) => {
+    if (saved && saved.blob && !savedUrl) {
+      renderLocalAudio(saved.name || 'Saved Track', saved.blob, false);
+    }
+  });
 
   toggleBtn.addEventListener('click', () => {
     const isHidden = panel.style.display === 'none' || !panel.style.display;
