@@ -7,13 +7,13 @@
   <meta name="description" content="A gothic, dreamy, dark-purple and black digital diary to write about your daily life, decorate pages, add stickers and wax seals, and collect memories.">
 
   <!-- Gothic & Aesthetic Stylesheets -->
-  <link rel="stylesheet" href="css/theme.css?v=2.3">
-  <link rel="stylesheet" href="css/style.css?v=2.3">
-  <link rel="stylesheet" href="css/editor.css?v=2.3">
-  <link rel="stylesheet" href="css/stickers.css?v=2.3">
-  <link rel="stylesheet" href="css/scrapbook.css?v=2.3">
-  <link rel="stylesheet" href="css/calendar.css?v=2.3">
-  <link rel="stylesheet" href="css/lock.css?v=2.3">
+  <link rel="stylesheet" href="css/theme.css?v=2.4">
+  <link rel="stylesheet" href="css/style.css?v=2.4">
+  <link rel="stylesheet" href="css/editor.css?v=2.4">
+  <link rel="stylesheet" href="css/stickers.css?v=2.4">
+  <link rel="stylesheet" href="css/scrapbook.css?v=2.4">
+  <link rel="stylesheet" href="css/calendar.css?v=2.4">
+  <link rel="stylesheet" href="css/lock.css?v=2.4">
 </head>
 <body class="theme-royal-plum lace-subtle-overlay">
 
@@ -170,6 +170,7 @@
           <button id="btn-open-user-switcher" class="gothic-btn btn-sm btn-outline" style="margin-left: 14px;" title="Switch or create personal diary profile">👑 <span id="current-user-display">Eshba</span> (Switch Diary ▾)</button>
         </div>
         <div class="header-right">
+          <button id="btn-toggle-music-player" class="icon-btn" title="Background Music Player (YouTube / SoundCloud)">🎵</button>
           <button id="btn-toggle-sound-mute" class="icon-btn muted" title="Ambient Sound (Off)">🔇</button>
           <button id="btn-toggle-midnight-thoughts" class="icon-btn" title="Midnight Thoughts Quick Drawer">💭</button>
           <button id="btn-random-memory" class="gothic-btn btn-sm btn-outline" title="Unearth a random past memory">🎲 Random Memory</button>
@@ -686,15 +687,15 @@
   <div id="app-toast-notification" class="app-toast-notification">Whispering changes...</div>
 
   <!-- Application Logic Modules -->
-  <script src="js/stickers-data.js?v=2.3"></script>
-  <script src="js/db.js?v=2.3"></script>
-  <script src="js/audio.js?v=2.3"></script>
-  <script src="js/moon.js?v=2.3"></script>
-  <script src="js/editor.js?v=2.3"></script>
-  <script src="js/scrapbook.js?v=2.3"></script>
-  <script src="js/calendar.js?v=2.3"></script>
-  <script src="js/future-vault.js?v=2.3"></script>
-  <script src="js/app.js?v=2.3"></script>
+  <script src="js/stickers-data.js?v=2.4"></script>
+  <script src="js/db.js?v=2.4"></script>
+  <script src="js/audio.js?v=2.4"></script>
+  <script src="js/moon.js?v=2.4"></script>
+  <script src="js/editor.js?v=2.4"></script>
+  <script src="js/scrapbook.js?v=2.4"></script>
+  <script src="js/calendar.js?v=2.4"></script>
+  <script src="js/future-vault.js?v=2.4"></script>
+  <script src="js/app.js?v=2.4"></script>
 
   <!-- ================= MULTI-USER SANCTUARY SWITCHER MODAL ================= -->
   <div id="user-sanctuary-modal" class="gothic-modal-backdrop">
@@ -744,6 +745,27 @@
       <div class="sticker-drawer-tabs" id="universal-picker-tabs" style="margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px;"></div>
       <input type="text" id="universal-picker-search" class="gothic-text-input" placeholder="Search stickers, seals, Kuromi..." style="margin-bottom: 12px;" />
       <div class="universal-picker-grid" id="universal-picker-grid"></div>
+    </div>
+  </div>
+
+  <!-- FLOATING GOTHIC BACKGROUND MUSIC PLAYER (YouTube / SoundCloud) -->
+  <div id="nocturne-music-player" class="nocturne-music-player" style="display: none;">
+    <div class="music-player-header">
+      <span class="music-player-title">🎵 Midnight Music</span>
+      <div class="music-player-window-btns">
+        <button id="btn-music-minimize" class="music-win-btn" title="Minimize (Keep Playing)">_</button>
+        <button id="btn-music-close" class="music-win-btn" title="Close &amp; Stop">✕</button>
+      </div>
+    </div>
+    <div class="music-player-body">
+      <div class="music-url-row">
+        <input type="text" id="music-embed-url-input" class="gothic-text-input music-url-input" placeholder="Paste YouTube or SoundCloud link..." />
+        <button id="btn-music-load" class="gothic-btn btn-xs" title="Load &amp; Play">▶</button>
+        <button id="btn-music-stop" class="gothic-btn btn-xs btn-outline" title="Stop">⏹</button>
+      </div>
+      <div id="music-embed-container" class="music-embed-container">
+        <div class="music-empty-hint">Paste a YouTube or SoundCloud link (e.g. Still With You Instrumental) and press ▶</div>
+      </div>
     </div>
   </div>
 

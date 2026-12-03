@@ -86,6 +86,7 @@ class NocturneApp {
     this.initUserSanctuarySwitcher();
     this.initSanctuaryWidgets();
     this.initSettingsView();
+    this.initMusicPlayer();
     this.initParticles();
 
     // 2. Load user settings & themes
@@ -1142,4 +1143,94 @@ window.openUniversalPicker = function(targetMode = 'editor', defaultCategory = '
   };
 
   renderGrid(currentCategory);
+};
+
+// ================= BACKGROUND MUSIC EMBED PLAYER (YouTube / SoundCloud) =================
+NocturneApp.prototype.initMusicPlayer = function() {
+  const toggleBtn = document.getElementById('btn-toggle-music-player');
+  const panel = document.getElementById('nocturne-music-player');
+  const minBtn = document.getElementById('btn-music-minimize');
+  const closeBtn = document.getElementById('btn-music-close');
+  const urlInput = document.getElementById('music-embed-url-input');
+  const loadBtn = document.getElementById('btn-music-load');
+  const stopBtn = document.getElementById('btn-music-stop');
+  const container = document.getElementById('music-embed-container');
+
+  if (!toggleBtn || !panel || !urlInput || !loadBtn || !container) return;
+
+  const STORAGE_KEY = 'nocturne_music_embed_url';
+  const savedUrl = localStorage.getItem(STORAGE_KEY) || '';
+  if (savedUrl) urlInput.value = savedUrl;
+
+  const parseEmbedUrl = (raw) => {
+    const trimmed = (raw || '').trim();
+    if (!trimmed) return null;
+
+    // YouTube formats: watch?v=, youtu.be/, shorts/, embed/, music.youtube.com
+    const ytMatch = trimmed.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+    if (ytMatch && ytMatch[1]) {
+      const id = ytMatch[1];
+      return `https://www.youtube.com/embed/${id}?autoplay=1&loop=1&playlist=${id}`;
+    }
+
+    // SoundCloud links
+    if (/^https?:\/\/(www\.|m\.)?soundcloud\.com\/.+/i.test(trimmed)) {
+      return `https://w.soundcloud.com/player/?url=${encodeURIComponent(trimmed)}&color=%239d6fe0&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false`;
+    }
+
+    return null;
+  };
+
+  const loadTrack = () => {
+    const raw = urlInput.value.trim();
+    const embedSrc = parseEmbedUrl(raw);
+    if (!embedSrc) {
+      this.showNotification('Please paste a valid YouTube or SoundCloud link 🎵');
+      return;
+    }
+    localStorage.setItem(STORAGE_KEY, raw);
+    container.innerHTML = `<iframe src="${embedSrc}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    panel.classList.remove('minimized');
+    toggleBtn.classList.add('active');
+    this.showNotification('Playing background music ✦');
+  };
+
+  const stopTrack = () => {
+    container.innerHTML = `<div class="music-empty-hint">Paste a YouTube or SoundCloud link (e.g. Still With You Instrumental) and press ▶</div>`;
+    toggleBtn.classList.remove('active');
+  };
+
+  toggleBtn.addEventListener('click', () => {
+    const isHidden = panel.style.display === 'none' || !panel.style.display;
+    if (isHidden) {
+      panel.style.display = 'block';
+      panel.classList.remove('minimized');
+    } else if (panel.classList.contains('minimized')) {
+      panel.classList.remove('minimized');
+    } else {
+      panel.style.display = 'none';
+    }
+  });
+
+  if (minBtn) {
+    minBtn.addEventListener('click', () => {
+      panel.classList.toggle('minimized');
+    });
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+      stopTrack();
+      panel.style.display = 'none';
+    });
+  }
+
+  loadBtn.addEventListener('click', loadTrack);
+  urlInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') loadTrack();
+  });
+
+  if (stopBtn) {
+    stopBtn.addEventListener('click', stopTrack);
+  }
 };

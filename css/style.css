@@ -789,3 +789,116 @@
     padding: 20px 16px 40px;
   }
 }
+
+/* ================= FLOATING GOTHIC MUSIC PLAYER ================= */
+.nocturne-music-player {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  background: linear-gradient(160deg, rgba(30, 16, 46, 0.97), rgba(14, 8, 22, 0.98));
+  border: 1px solid rgba(157, 111, 224, 0.45);
+  border-radius: 12px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.85), 0 0 20px rgba(139, 92, 246, 0.2);
+  z-index: 950;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.nocturne-music-player.minimized .music-player-body {
+  height: 1px;
+  opacity: 0.01;
+  overflow: hidden;
+  padding: 0;
+  pointer-events: none;
+}
+
+.music-player-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(84, 42, 128, 0.3);
+  border-bottom: 1px solid rgba(169, 147, 201, 0.18);
+}
+
+.music-player-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: #e7ddf5;
+  letter-spacing: 0.5px;
+}
+
+.music-player-window-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.music-win-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(169, 147, 201, 0.25);
+  color: #c7b5e3;
+  border-radius: 5px;
+  width: 24px;
+  height: 22px;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+.music-win-btn:hover {
+  background: rgba(157, 111, 224, 0.35);
+  color: #ffffff;
+}
+
+.music-player-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.music-url-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.music-url-input {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  padding: 7px 10px;
+}
+
+.music-embed-container {
+  width: 100%;
+  min-height: 158px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(10, 5, 16, 0.75);
+  border: 1px solid rgba(169, 147, 201, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.music-embed-container iframe {
+  width: 100%;
+  height: 168px;
+  border: none;
+  display: block;
+}
+
+.music-empty-hint {
+  padding: 16px;
+  text-align: center;
+  font-size: 12px;
+  color: #a993c9;
+  line-height: 1.5;
+}
