@@ -614,8 +614,8 @@ class NocturneEditor {
     const drawerGrid = document.getElementById('editor-sticker-drawer-grid');
     if (!drawerGrid || !window.STICKERS_DATA) return;
 
-    // Default to Kuromi Collection so user can immediately click & attach Kuromi stickers!
-    this.renderStickerDrawer(drawerGrid, 'kuromi');
+    // Default to All Stickers to match the active tab so user can immediately click & attach any sticker!
+    this.renderStickerDrawer(drawerGrid, 'all');
 
     // Quick Kuromi button in toolbar
     const quickKuromiBtn = document.getElementById('btn-quick-kuromi');
