@@ -1173,6 +1173,14 @@ NocturneApp.prototype.initMusicPlayer = function() {
       return `https://www.youtube.com/embed/${id}?autoplay=1&loop=1&playlist=${id}`;
     }
 
+    // Spotify links (track, playlist, album, artist, episode)
+    const spotifyMatch = trimmed.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|playlist|album|artist|episode)\/([A-Za-z0-9]+)/i);
+    if (spotifyMatch) {
+      const type = spotifyMatch[1].toLowerCase();
+      const id = spotifyMatch[2];
+      return `https://open.spotify.com/embed/${type}/${id}?utm_source=generator&theme=0`;
+    }
+
     // SoundCloud links
     if (/^https?:\/\/(www\.|m\.)?soundcloud\.com\/.+/i.test(trimmed)) {
       return `https://w.soundcloud.com/player/?url=${encodeURIComponent(trimmed)}&color=%239d6fe0&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false`;
@@ -1185,18 +1193,18 @@ NocturneApp.prototype.initMusicPlayer = function() {
     const raw = urlInput.value.trim();
     const embedSrc = parseEmbedUrl(raw);
     if (!embedSrc) {
-      this.showNotification('Please paste a valid YouTube or SoundCloud link 🎵');
+      this.showNotification('Please paste a valid YouTube, Spotify, or SoundCloud link 🎵');
       return;
     }
     localStorage.setItem(STORAGE_KEY, raw);
-    container.innerHTML = `<iframe src="${embedSrc}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    container.innerHTML = `<iframe src="${embedSrc}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
     panel.classList.remove('minimized');
     toggleBtn.classList.add('active');
     this.showNotification('Playing background music ✦');
   };
 
   const stopTrack = () => {
-    container.innerHTML = `<div class="music-empty-hint">Paste a YouTube or SoundCloud link (e.g. Still With You Instrumental) and press ▶</div>`;
+    container.innerHTML = `<div class="music-empty-hint">Paste a YouTube, Spotify, or SoundCloud link (e.g. Still With You or a playlist) and press ▶</div>`;
     toggleBtn.classList.remove('active');
   };
 
