@@ -1720,6 +1720,10 @@ const STICKERS_DATA = [
 ];
 
 
+// Export to window so all modules can access STICKER_CATEGORIES and STICKERS_DATA
+window.STICKER_CATEGORIES = STICKER_CATEGORIES;
+window.STICKERS_DATA = STICKERS_DATA;
+
 // Helper function to render any sticker (PNG image or SVG markup)
 window.getStickerGraphic = function(sticker) {
   if (!sticker) return '✦';
