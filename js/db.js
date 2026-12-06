@@ -394,14 +394,20 @@ class NocturneDB {
     const futureLetters = await this.getAllFutureLetters();
     const thoughts = await this.getAllThoughts();
 
+    let customStickers = [];
+    try {
+      customStickers = JSON.parse(localStorage.getItem('nocturne_custom_stickers') || '[]');
+    } catch (e) {}
+
     const data = {
-      version: 1,
+      version: 2,
       appName: 'Nocturne',
       exportedAt: new Date().toISOString(),
       entries,
       scrapbooks,
       futureLetters,
-      thoughts
+      thoughts,
+      customStickers
     };
     return JSON.stringify(data, null, 2);
   }
@@ -430,6 +436,21 @@ class NocturneDB {
     if (Array.isArray(data.thoughts)) {
       for (const th of data.thoughts) {
         await this.saveThought(th);
+      }
+    }
+    if (Array.isArray(data.customStickers)) {
+      try {
+        const existing = JSON.parse(localStorage.getItem('nocturne_custom_stickers') || '[]');
+        const seen = new Set(existing.map(s => s.id));
+        data.customStickers.forEach(s => {
+          if (s && s.id && s.img && !seen.has(s.id)) {
+            existing.push({ id: s.id, name: s.name || 'Custom Sticker', img: s.img });
+            seen.add(s.id);
+          }
+        });
+        localStorage.setItem('nocturne_custom_stickers', JSON.stringify(existing));
+      } catch (e) {
+        console.warn('Could not import custom stickers:', e);
       }
     }
     return true;

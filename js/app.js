@@ -1329,6 +1329,9 @@ NocturneApp.prototype.initCustomStickerStudio = function() {
   const shapeSelect = document.getElementById('custom-sticker-shape');
   const borderSelect = document.getElementById('custom-sticker-border');
   const filterSelect = document.getElementById('custom-sticker-filter');
+  const removeBgCheckbox = document.getElementById('custom-sticker-remove-bg');
+  const bgTolWrap = document.getElementById('custom-sticker-bg-tolerance-wrap');
+  const bgTolInput = document.getElementById('custom-sticker-bg-tolerance');
   const savePlaceBtn = document.getElementById('btn-save-custom-sticker');
   const saveOnlyBtn = document.getElementById('btn-save-custom-sticker-only');
   const savedList = document.getElementById('custom-sticker-saved-list');
@@ -1383,6 +1386,71 @@ NocturneApp.prototype.initCustomStickerStudio = function() {
     c.closePath();
   };
 
+  const getProcessedSource = (img, dw, dh) => {
+    if (!removeBgCheckbox || !removeBgCheckbox.checked) return img;
+    const w = Math.max(1, Math.round(dw));
+    const h = Math.max(1, Math.round(dh));
+    const off = document.createElement('canvas');
+    off.width = w;
+    off.height = h;
+    const octx = off.getContext('2d');
+    octx.drawImage(img, 0, 0, w, h);
+
+    const imgData = octx.getImageData(0, 0, w, h);
+    const data = imgData.data;
+    const tol = bgTolInput ? parseInt(bgTolInput.value, 10) : 35;
+    const tolSq = tol * tol * 3;
+    const visited = new Uint8Array(w * h);
+    const queue = [];
+
+    const seedCorners = [[0, 0], [w - 1, 0], [0, h - 1], [w - 1, h - 1]];
+    const samples = seedCorners.map(([sx, sy]) => {
+      const idx = (sy * w + sx) * 4;
+      return [data[idx], data[idx + 1], data[idx + 2], data[idx + 3]];
+    }).filter(c => c[3] > 20);
+
+    if (samples.length === 0) return off;
+
+    const matchesBg = (idx4) => {
+      if (data[idx4 + 3] < 10) return true;
+      const r = data[idx4], g = data[idx4 + 1], b = data[idx4 + 2];
+      for (let i = 0; i < samples.length; i++) {
+        const dr = r - samples[i][0];
+        const dg = g - samples[i][1];
+        const db = b - samples[i][2];
+        if (dr * dr + dg * dg + db * db <= tolSq) return true;
+      }
+      return false;
+    };
+
+    for (let x = 0; x < w; x++) {
+      queue.push(x, (h - 1) * w + x);
+    }
+    for (let y = 1; y < h - 1; y++) {
+      queue.push(y * w, y * w + (w - 1));
+    }
+
+    let head = 0;
+    while (head < queue.length) {
+      const pos = queue[head++];
+      if (visited[pos]) continue;
+      visited[pos] = 1;
+      const idx4 = pos * 4;
+      if (!matchesBg(idx4)) continue;
+
+      data[idx4 + 3] = 0;
+      const px = pos % w;
+      const py = (pos - px) / w;
+      if (px > 0 && !visited[pos - 1]) queue.push(pos - 1);
+      if (px < w - 1 && !visited[pos + 1]) queue.push(pos + 1);
+      if (py > 0 && !visited[pos - w]) queue.push(pos - w);
+      if (py < h - 1 && !visited[pos + w]) queue.push(pos + w);
+    }
+
+    octx.putImageData(imgData, 0, 0);
+    return off;
+  };
+
   const renderPreview = () => {
     const size = canvas.width;
     ctx.clearRect(0, 0, size, size);
@@ -1419,27 +1487,15 @@ NocturneApp.prototype.initCustomStickerStudio = function() {
       const dh = loadedImg.height * scale;
       const dx = (size - dw) / 2;
       const dy = (size - dh) / 2;
+      const src = getProcessedSource(loadedImg, dw, dh);
 
       if (borderColor) {
-        ctx.shadowColor = borderColor;
-        ctx.shadowBlur = 0;
-        // Draw multi-directional offset silhouette for a clean die-cut outline on transparent PNGs
-        const off = 4;
-        const offsets = [[-off,0],[off,0],[0,-off],[0,off],[-off,-off],[off,-off],[-off,off],[off,off]];
-        offsets.forEach(([ox, oy]) => {
-          ctx.save();
-          ctx.drawImage(loadedImg, dx + ox, dy + oy, dw, dh);
-          ctx.globalCompositeOperation = 'source-in';
-          ctx.restore();
-        });
-        // Simpler, crisp die-cut glow + drop shadow
-        ctx.clearRect(0, 0, size, size);
         ctx.shadowColor = borderColor;
         ctx.shadowBlur = 10;
       }
 
       ctx.filter = filterMap[filterKey] || 'none';
-      ctx.drawImage(loadedImg, dx, dy, dw, dh);
+      ctx.drawImage(src, dx, dy, dw, dh);
     } else {
       // Shape cutout: cover-crop image inside clipped shape
       ctx.save();
@@ -1452,9 +1508,10 @@ NocturneApp.prototype.initCustomStickerStudio = function() {
       const dh = loadedImg.height * scale;
       const dx = (size - dw) / 2;
       const dy = (size - dh) / 2;
+      const src = getProcessedSource(loadedImg, dw, dh);
 
       ctx.filter = filterMap[filterKey] || 'none';
-      ctx.drawImage(loadedImg, dx, dy, dw, dh);
+      ctx.drawImage(src, dx, dy, dw, dh);
       ctx.restore();
 
       if (borderColor) {
@@ -1565,6 +1622,16 @@ NocturneApp.prototype.initCustomStickerStudio = function() {
   [shapeSelect, borderSelect, filterSelect].forEach(el => {
     if (el) el.addEventListener('change', renderPreview);
   });
+
+  if (removeBgCheckbox) {
+    removeBgCheckbox.addEventListener('change', () => {
+      if (bgTolWrap) bgTolWrap.style.display = removeBgCheckbox.checked ? 'flex' : 'none';
+      renderPreview();
+    });
+  }
+  if (bgTolInput) {
+    bgTolInput.addEventListener('input', renderPreview);
+  }
 
   if (savePlaceBtn) savePlaceBtn.addEventListener('click', () => saveCurrentSticker(true));
   if (saveOnlyBtn) saveOnlyBtn.addEventListener('click', () => saveCurrentSticker(false));

@@ -7,13 +7,13 @@
   <meta name="description" content="A gothic, dreamy, dark-purple and black digital diary to write about your daily life, decorate pages, add stickers and wax seals, and collect memories.">
 
   <!-- Gothic & Aesthetic Stylesheets -->
-  <link rel="stylesheet" href="css/theme.css?v=2.7">
-  <link rel="stylesheet" href="css/style.css?v=2.7">
-  <link rel="stylesheet" href="css/editor.css?v=2.7">
-  <link rel="stylesheet" href="css/stickers.css?v=2.7">
-  <link rel="stylesheet" href="css/scrapbook.css?v=2.7">
-  <link rel="stylesheet" href="css/calendar.css?v=2.7">
-  <link rel="stylesheet" href="css/lock.css?v=2.7">
+  <link rel="stylesheet" href="css/theme.css?v=2.8">
+  <link rel="stylesheet" href="css/style.css?v=2.8">
+  <link rel="stylesheet" href="css/editor.css?v=2.8">
+  <link rel="stylesheet" href="css/stickers.css?v=2.8">
+  <link rel="stylesheet" href="css/scrapbook.css?v=2.8">
+  <link rel="stylesheet" href="css/calendar.css?v=2.8">
+  <link rel="stylesheet" href="css/lock.css?v=2.8">
 </head>
 <body class="theme-royal-plum lace-subtle-overlay">
 
@@ -692,15 +692,15 @@
   <div id="app-toast-notification" class="app-toast-notification">Whispering changes...</div>
 
   <!-- Application Logic Modules -->
-  <script src="js/stickers-data.js?v=2.7"></script>
-  <script src="js/db.js?v=2.7"></script>
-  <script src="js/audio.js?v=2.7"></script>
-  <script src="js/moon.js?v=2.7"></script>
-  <script src="js/editor.js?v=2.7"></script>
-  <script src="js/scrapbook.js?v=2.7"></script>
-  <script src="js/calendar.js?v=2.7"></script>
-  <script src="js/future-vault.js?v=2.7"></script>
-  <script src="js/app.js?v=2.7"></script>
+  <script src="js/stickers-data.js?v=2.8"></script>
+  <script src="js/db.js?v=2.8"></script>
+  <script src="js/audio.js?v=2.8"></script>
+  <script src="js/moon.js?v=2.8"></script>
+  <script src="js/editor.js?v=2.8"></script>
+  <script src="js/scrapbook.js?v=2.8"></script>
+  <script src="js/calendar.js?v=2.8"></script>
+  <script src="js/future-vault.js?v=2.8"></script>
+  <script src="js/app.js?v=2.8"></script>
 
   <!-- ================= MULTI-USER SANCTUARY SWITCHER MODAL ================= -->
   <div id="user-sanctuary-modal" class="gothic-modal-backdrop">
@@ -834,6 +834,17 @@
               <option value="noir">Gothic Noir (B&amp;W)</option>
               <option value="dreamy">Dreamy Violet Tint</option>
             </select>
+          </div>
+
+          <div class="gothic-input-group" style="display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; background: rgba(33, 17, 47, 0.45); border: 1px solid rgba(169, 147, 201, 0.2); border-radius: 8px;">
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #e7ddf5; cursor: pointer;">
+              <input type="checkbox" id="custom-sticker-remove-bg" />
+              <span>✨ Auto-Remove Solid Background</span>
+            </label>
+            <div id="custom-sticker-bg-tolerance-wrap" style="display: none; align-items: center; gap: 8px;">
+              <span style="font-size: 11px; color: #a993c9;">Tolerance:</span>
+              <input type="range" id="custom-sticker-bg-tolerance" min="10" max="90" value="35" style="flex: 1;" />
+            </div>
           </div>
 
           <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;">

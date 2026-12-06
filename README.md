@@ -47,6 +47,7 @@ Includes both crisp vector SVGs and high-resolution PNG sticker packs, browsable
 Create your own stickers from any picture (`✂️ + Make Sticker` in the Diary Editor, Scrapbook, Universal Picker, or Showcase):
 - **Upload Any Picture**: Supports `.png`, `.jpg`, and `.webp`.
 - **Cutout Shapes**: *Original / Free* (for transparent PNGs), *Circle Badge*, *Gothic Heart*, *Cathedral Arch*, and *Rounded Stamp*.
+- **Auto-Remove Solid Background**: Client-side edge flood-fill background remover with an adjustable tolerance slider to cut out subjects from solid-color backgrounds.
 - **Custom Borders**: *White Die-Cut*, *Violet Glow*, *Antique Gold*, *Crimson Rose*, *Velvet Black*, or *No Border*.
 - **Aesthetic Filters**: *Original Colors*, *Vintage Sepia*, *Gothic Noir (B&W)*, and *Dreamy Violet Tint*.
 - **Save & Reuse**: Saved locally in `localStorage` (`nocturne_custom_stickers`) under the **✨ My Custom Stickers** category for use in both the Diary Editor and Creative Scrapbook.
@@ -72,17 +73,15 @@ Create your own stickers from any picture (`✂️ + Make Sticker` in the Diary 
 - **Calendar & Mood Aura Tracker**: Monthly grid, 10 mood pills, *On This Day* memories, and searchable memory timeline.
 - **Dear Future Me**: Time-capsule letters locked under violet wax until a chosen future date.
 - **Secret Drawer & Passcode Lock**: PIN-protected secret drawer (Default: `1313`) and optional app passcode lock screen.
-- **High-Capacity IndexedDB + JSON Backup**: Stores entries, scrapbook boards, future letters, and photos locally (`NocturneJournalDB`), with full JSON export/import.
+- **High-Capacity IndexedDB + Full JSON Backup**: Stores entries, scrapbook boards, future letters, and photos locally (`NocturneJournalDB`), with full JSON export/import that also includes your **Custom Stickers** (`nocturne_custom_stickers`).
+- **Static & Asset Verification Script**: Included `verify.js` (`node verify.js`) to validate all JS module syntax, `window.STICKERS_DATA` / `window.STICKER_CATEGORIES` exports, and all sticker image file paths.
 
 ---
 
-## ⚠️ What Is Currently Missing / Known Limitations
+## ⚠️ Platform Constraints (By Design)
 
-1. **Cloud Sync Across Devices**: Nocturne is 100% client-side (`IndexedDB` + `localStorage`). Entries, custom stickers, and uploaded songs do not sync automatically between devices—use **Export Backup (JSON)** in Memory Archive / Settings to transfer data.
-2. **Custom Stickers in JSON Export**: User-created custom stickers are stored in `localStorage` (`nocturne_custom_stickers`), separately from the `NocturneJournalDB` JSON export.
-3. **Automatic Background Removal**: The Custom Sticker Studio supports shape cutouts (*Circle*, *Heart*, *Arch*, *Rounded Stamp*) and transparent PNGs, but does not include AI background removal for regular photos.
-4. **Spotify Embed Restrictions**: Spotify's embedded player restricts full-track playback in browsers that are not signed into `open.spotify.com` (showing a 30s preview or "Download Spotify" prompt). For full-length background music without login, use a **YouTube/SoundCloud link** or **upload an `.mp3` file (`📁`)**.
-5. **Automated Test Suite**: There is no automated unit/E2E test runner or CI test pipeline configured in the repository yet.
+1. **No Cloud Sync Server**: Nocturne is 100% client-side (`IndexedDB` + `localStorage`) for privacy on static GitHub Pages. Use **Export Backup (JSON)** to move entries, scrapbooks, and custom stickers between devices.
+2. **Spotify Embed Restrictions**: Spotify's embedded player restricts full-track playback in browsers that are not signed into `open.spotify.com` (showing a 30s preview or "Download Spotify" prompt). For full-length background music without login, use a **YouTube/SoundCloud link** or **upload an `.mp3` file (`📁`)**.
 
 ---
 
