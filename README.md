@@ -2,134 +2,100 @@
 
 > *“A secret diary discovered in an ancient gothic mansion, filled with midnight-purple pages, silver moonlight, pressed black roses, handwritten confessions, vintage stamps, and little pieces of someone’s life.”*
 
-**Nocturne** is a fully functional, aesthetic personal diary and scrapbooking web application designed with a blend of **gothic romance, dark academia, vintage scrapbooking, witchy aesthetics, and gothic coquette**.
+**Nocturne** is a local-first, aesthetic personal diary and scrapbooking web application designed with a blend of **gothic romance, dark academia, vintage scrapbooking, witchy aesthetics, and gothic coquette**.
+
+🌐 **Live Site:** https://eshbasiddiqui.github.io/Nocturne-Gothic-and-Dreamy-Journal/
 
 ---
 
-## 🌒 Features Overview
+## 🌒 Features Implemented
 
-### 1. 🏰 My Personal Sanctuary (Home Screen)
+### 1. 🏰 My Personal Sanctuary (Home Screen) & Multi-User Profiles
 - **Gothic Header & Typography**: Personalized midnight greetings (*“Welcome back, Moonchild”*, *“Your secrets live here”*).
-- **Interactive Vintage Bookshelf**: A row of antique leather, velvet, and obsidian book spines resting on a mahogany shelf. Clicking any spine immediately unseals and loads that entry into the editor.
-- **Dynamic Moon Phase Widget**: Real-time astronomical lunar calculation displaying the current phase (New Moon, Waxing Crescent, Full Moon, etc.), illumination percentage, day in the synodic cycle, and witchy daily writing prompts.
-- **Recent Miniature Decorated Pages**: Preview recently written diary pages showing their actual parchment backgrounds, snippets, and sticker decorations.
-- **Daily Inspiration & Prompts**: Gothic literary quotations (Mary Shelley, Edgar Allan Poe, Camus) and an interactive journal prompt generator.
-- **Pinned Memories & Confessions**: Fast access to pinned sacred notes.
-- **Sanctuary Mini Calendar**: Monthly calendar overview highlighting days with active journal entries.
+- **Multi-User Sanctuary Switcher**: Create and switch between separate personal diary profiles (`👑 Switch Diary`), each with its own entries, scrapbook boards, and memories.
+- **Interactive Vintage Bookshelf**: Antique leather, velvet, and obsidian book spines resting on a mahogany shelf. Clicking any spine opens that entry in the editor.
+- **Dynamic Moon Phase Widget**: Real-time astronomical lunar calculation showing the current phase, illumination percentage, synodic cycle day, and witchy daily writing prompts.
+- **Recent Miniature Decorated Pages**: Previews recently written diary pages with their parchment backgrounds and sticker decorations.
+- **Daily Inspiration, Pinned Secrets & Mini Calendar**: Gothic literary quotes, prompt generator, pinned notes, and monthly entry indicators.
 
 ---
 
 ### 2. ✒️ Interactive Diary Editor
-- **Distraction-Free Gothic Canvas**: Resembles an authentic hardcover journal page with ornate silver and lavender filigree corners, parchment textures, and torn edges.
-- **5 Page Backgrounds**:
-  - *Purple Parchment*: Royal plum gothic vellum with dark vignette.
-  - *Midnight Black*: Deep midnight obsidian with stardust grain.
-  - *Vintage Aged Vellum*: Antique sepia parchment for dark academia memories.
-  - *Starry Constellations*: Violet twilight sky with subtle stellar nebulae.
-  - *Dark Victorian Damask*: Gothic floral lace wallpaper.
-- **Typography & Font Switcher**:
-  - *Cormorant Garamond* (Classic Gothic Serif)
-  - *Caveat* (Romantic Handwritten Cursive)
-  - *Antique Typewriter* (Mechanical Monospace)
-  - *MedievalSharp* (Gothic Medieval Calligraphy)
-- **Rich Text Toolbar**: Bold, italic, underline, strikethrough, violet glow highlighter, headings (H2, H3), blockquotes, lists, text alignment, and font color picker.
-- **Typewriter Mode**: Focused centered line mode with mechanical typewriter audio key clicks and carriage return bell chime!
-- **Draggable & Rotatable Stickers & Stamps**: Place stickers directly onto the journal canvas, drag to reposition, resize with handles, rotate, adjust z-index layering, duplicate, or delete.
-- **Memory Photos & Polaroids**: Add personal photos formatted into vintage polaroid frames with washi tape and handwritten captions.
-- **Auto-Save Engine**: Continuous silent saving with indicators (*“Saved in the shadows ✦”*, *“Whispering changes...”*).
-- **Personal Reflection Drawer**: 5 optional, gentle prompts (*“What made today memorable?”*, *“What is something I wish I could say?”*, *“What am I grateful for?”*, etc.).
+- **Distraction-Free Gothic Canvas**: Hardcover journal page with ornate corner filigree, parchment textures, and interactive sticker overlay layer.
+- **5 Page Backgrounds**: *Purple Parchment*, *Midnight Black*, *Vintage Aged Vellum*, *Starry Constellations*, and *Dark Victorian Damask*.
+- **4 Typography Styles**: *Cormorant Garamond*, *Caveat*, *Antique Typewriter*, and *MedievalSharp*.
+- **Rich Text Toolbar**: Bold, italic, underline, strikethrough, violet glow highlighter, headings, blockquotes, lists, text alignment, and font color picker.
+- **Typewriter Mode**: Focused writing mode with mechanical typewriter key clicks and carriage return bell chime.
+- **Draggable, Resizable & Rotatable Stickers**: Place stickers, wax seals, stamps, and Polaroid photos directly onto the page; drag, resize, rotate, reorder layers, duplicate, or delete.
+- **Auto-Save Engine & Reflection Drawer**: Continuous silent saving with optional personal reflection prompts.
 
 ---
 
-### 3. 💀 Stickers, Stamps & Kuromi Collection
-A built-in interactive decoration library of crisp vector SVG illustrations:
-- **Kuromi Gothic Collection**:
-  - *Kuromi Classic Mischief* (Iconic black jester cap, pink skull emblem, playful wink)
-  - *Kuromi with Black Rose* (Gothic lolita with an obsidian rose)
-  - *Kuromi Dark Angel Wings* (Bat wings, devil tail, sly smile)
-  - *Kuromi Sleepy on Crescent Moon* (Nestled in moonlight with stars)
-- **Dark Flora & Roses**:
-  - *Obsidian Velvet Rose*, *Bleeding Plum Rosebud*, *Pressed Dried Bouquet*.
-- **Moths, Bats & Creatures**:
-  - *Death's-Head Hawk Moth*, *Midnight Winged Bat*, *Witch Familiar Black Cat*, *Edgar the Perched Raven*.
-- **Celestial & Witchcraft**:
-  - *Ornate Moonlit Crescent*, *Amethyst Elixir Potion Bottle*, *Mementō Morī Skull Candle*, *Ancient Skeleton Key*.
-- **Ribbons, Lace & Coquette**:
-  - *Dark Velvet Coquette Bow*, *Sacred Bleeding Heart with Thorns*.
-- **Distressed Inked Stamps**:
-  - *“TOP SECRET”*, *“CLASSIFIED”*, *“DO NOT OPEN”*, *“FRAGILE HEART”*, *“A MEMORY FOREVER”*.
-- **3D Embossed Wax Seals**:
-  - *Midnight Purple Skull*, *Blood Crimson Rose*, *Antique Silver Moon*.
+### 3. 💀 Expanded Sticker, Wax Seal & Envelope Collection (220+ Curiosities)
+Includes both crisp vector SVGs and high-resolution PNG sticker packs, browsable via the **Editor Sticker Drawer**, **Universal Sticker & Seal Picker (`🦇 + Sticker / Seal`)**, and **Curiosities Showcase**:
+- **💀 Kuromi & Sanrio (37+ Stickers)**: Custom Kuromi gothic coquette illustrations & PNGs.
+- **🩸 Realistic Wax Seals**: 9 realistic 3D wax seals + embossed SVG seals (*Midnight Purple Skull*, *Blood Crimson Rose*, *Antique Silver Moon*).
+- **🕸️ Gothic Charms & Journal Pack (77+ Stickers)**: Gothic charms, Nyx aesthetic pieces, vintage *Memento Mori* / *Dark Musings* labels, and 63 gothic journal PNG stickers.
+- **🌙 Dreamy & Music Aesthetic (44 Stickers)**: Cigarettes After Sex, Chase Atlantic, The Neighbourhood, Joji, vinyls, Spotify bars, moons, candles, envelopes, and sparkles.
+- **🥀 Dark Flora & Roses**: 10 gothic floral PNGs + SVG velvet roses & dried bouquets.
+- **🦇 Moths, Bats & Cats**, **🔮 Witchcraft & Celestial**, **🎀 Coquette Ribbons & Lace**, **🏷️ Distressed Inked Stamps**, and **🎀 Purple & Black Washi Tape**.
+- **✉️ Interactive Midnight Envelope**: Animated 3D envelope flap + lifting wax seal that opens a *Whispered Confession* modal.
 
 ---
 
-### 4. 🥀 Creative Scrapbook Mode
-- **Freeform Memory Board**: Arrange photos, memories, and clippings without rigid grids.
-- **Board Themes**: *Purple Dream*, *Gothic Garden*, *Midnight Memories*, *Vintage Archive*.
-- **Scrapbook Elements**:
-  - Polaroid frames with customizable photo uploads.
-  - Decorative Washi Tape strips (*Black Lace*, *Royal Purple*, *Gothic Rose*, *Celestial Stars*).
-  - Torn paper handwritten notes.
-  - Freely draggable and rotatable stickers.
-- Multi-board saving and board selector.
+### 4. ✂️ Custom Sticker Studio (Make Your Own Stickers)
+Create your own stickers from any picture (`✂️ + Make Sticker` in the Diary Editor, Scrapbook, Universal Picker, or Showcase):
+- **Upload Any Picture**: Supports `.png`, `.jpg`, and `.webp`.
+- **Cutout Shapes**: *Original / Free* (for transparent PNGs), *Circle Badge*, *Gothic Heart*, *Cathedral Arch*, and *Rounded Stamp*.
+- **Custom Borders**: *White Die-Cut*, *Violet Glow*, *Antique Gold*, *Crimson Rose*, *Velvet Black*, or *No Border*.
+- **Aesthetic Filters**: *Original Colors*, *Vintage Sepia*, *Gothic Noir (B&W)*, and *Dreamy Violet Tint*.
+- **Save & Reuse**: Saved locally in `localStorage` (`nocturne_custom_stickers`) under the **✨ My Custom Stickers** category for use in both the Diary Editor and Creative Scrapbook.
 
 ---
 
-### 5. 🌙 Calendar & Mood Aura Tracker
-- **Monthly Calendar Grid**: Full month view with mood dots and day entry indicators.
-- **Selected Date Inspection**: View all entries recorded on any specific date or click to write for that day.
-- **“On This Day” Feature**: Automatically unearths memories written on the exact same date in previous years.
-- **Monthly Mood Aura Breakdown**: Statistical distribution of 10 expressive moods (*Happy, Sad, Anxious, Calm, Angry, Excited, Exhausted, Dreamy, Confused, Grateful*).
-- **Timeline of Memories**: Chronological timeline of entries with mood pins, tag pills, and instant search filter.
+### 5. 🥀 Creative Scrapbook Mode
+- **Freeform Memory Board**: Arrange photos, themed notes (*Midnight Velvet*, *Antique Sepia*, *Pure Abyss*, *Neon Noir*, *Blood Velvet*, *Dusty Lavender*), washi tape strips, stickers, realistic wax seals, and interactive envelopes.
+- **4 Board Themes**: *Purple Dream*, *Gothic Garden*, *Midnight Memories*, and *Vintage Archive*.
+- **Multi-Board Support**: Create, switch, save, and delete multiple scrapbook boards.
 
 ---
 
-### 6. ✉️ Dear Future Me & Secret Drawer
-- **Dear Future Me (Time Capsule)**:
-  - Write letters to yourself locked until a specified future date.
-  - Visual lock state, remaining day countdown, and wax seal unsealing animation once the date arrives.
-- **The Secret Drawer**:
-  - Hidden drawer accessible from the sidebar.
-  - Protected with a secret PIN (Default: `1313`).
-  - Store private fleeting secrets and burn them whenever you choose.
-- **Midnight Thoughts Scratchpad**:
-  - Slide-out quick drawer to jot down fleeting midnight thoughts and inspirations.
+### 6. 🎵 Midnight Music Player & Procedural Audio
+- **Floating Gothic Music Bar (`🎵` in header)**:
+  - **Local Audio Upload (`📁`)**: Upload your own `.mp3` / `.wav` / `.m4a` files to loop in the background (persisted in `NocturneMusicDB` IndexedDB).
+  - **Streaming Embeds (`▶`)**: Paste **YouTube** (with auto-loop), **SoundCloud**, or **Spotify** links, and minimize (`_`) to keep music playing while writing.
+- **Procedural Web Audio Synthesizer (100% Offline)**: *Gentle Midnight Rain*, *Crackling Fireplace*, *Midnight Wind Chimes*, and *Typewriter Mechanical Clicks*.
 
 ---
 
-### 7. 🌧️ Procedural Audio Synthesizer (Web Audio API)
-No external MP3 files required — 100% offline procedural audio:
-- **Gentle Midnight Rain** (Soft pink noise filtered through an acoustic window simulation)
-- **Crackling Fireplace** (Warm rumble with intermittent ember pop bursts)
-- **Midnight Wind Chimes** (Pentatonic celestial resonant sine bells)
-- **Typewriter Mechanical Clicks** (Dynamic pitch-drop key strikes and carriage return bell)
-- Mute/Unmute quick toggle in the header.
+### 7. 🌙 Calendar, Mood Aura, Dear Future Me & Privacy
+- **Calendar & Mood Aura Tracker**: Monthly grid, 10 mood pills, *On This Day* memories, and searchable memory timeline.
+- **Dear Future Me**: Time-capsule letters locked under violet wax until a chosen future date.
+- **Secret Drawer & Passcode Lock**: PIN-protected secret drawer (Default: `1313`) and optional app passcode lock screen.
+- **High-Capacity IndexedDB + JSON Backup**: Stores entries, scrapbook boards, future letters, and photos locally (`NocturneJournalDB`), with full JSON export/import.
 
 ---
 
-### 8. 🗝️ Privacy, Passcode Lock & Data Persistence
-- **High-Capacity IndexedDB**: Full offline client-side database (`NocturneJournalDB`) for entries, scrapbook boards, future letters, and high-resolution photo blobs.
-- **Gothic Passcode Lock**: Protect the diary with a secret PIN screen.
-- **Backup & Restore**: Export your entire journal to a portable JSON backup file and import it anytime.
-- **Client-Side Privacy**: Your diary entries, photos, and secrets never leave your device.
+## ⚠️ What Is Currently Missing / Known Limitations
+
+1. **Cloud Sync Across Devices**: Nocturne is 100% client-side (`IndexedDB` + `localStorage`). Entries, custom stickers, and uploaded songs do not sync automatically between devices—use **Export Backup (JSON)** in Memory Archive / Settings to transfer data.
+2. **Custom Stickers in JSON Export**: User-created custom stickers are stored in `localStorage` (`nocturne_custom_stickers`), separately from the `NocturneJournalDB` JSON export.
+3. **Automatic Background Removal**: The Custom Sticker Studio supports shape cutouts (*Circle*, *Heart*, *Arch*, *Rounded Stamp*) and transparent PNGs, but does not include AI background removal for regular photos.
+4. **Spotify Embed Restrictions**: Spotify's embedded player restricts full-track playback in browsers that are not signed into `open.spotify.com` (showing a 30s preview or "Download Spotify" prompt). For full-length background music without login, use a **YouTube/SoundCloud link** or **upload an `.mp3` file (`📁`)**.
+5. **Automated Test Suite**: There is no automated unit/E2E test runner or CI test pipeline configured in the repository yet.
 
 ---
 
-## 🚀 How to Run
+## 🚀 How to Run Locally
 
 ### Option 1: Direct Double-Click (Zero Setup)
-Simply double-click `index.html` or `start_nocturne.bat`. It opens directly in Google Chrome, Microsoft Edge, Opera, Firefox, or Safari.
+Open `index.html` or run `start_nocturne.bat` in any modern browser.
 
 ### Option 2: Local Python Server
-Run the included Python launcher:
 ```bash
 python server.py
 ```
-Or with specific Python version:
-```powershell
-& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" server.py
-```
-Then navigate to `http://localhost:8080`.
+Then open `http://localhost:8080`.
 
 ---
 
