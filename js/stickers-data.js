@@ -6,6 +6,7 @@
 
 const STICKER_CATEGORIES = [
   { id: 'all', name: '✦ All Curiosities', icon: '✦' },
+  { id: 'custom', name: '✨ My Custom Stickers', icon: '✨' },
   { id: 'kuromi', name: '💀 Kuromi & Sanrio (37 Stickers)', icon: '💀' },
   { id: 'seals', name: '🩸 Realistic Wax Seals (9 Seals)', icon: '🩸' },
   { id: 'gothic', name: '🕸️ Gothic Charms & Nyx', icon: '🕸️' },
@@ -2660,6 +2661,67 @@ const STICKERS_DATA = [
 // Export to window so all modules can access STICKER_CATEGORIES and STICKERS_DATA
 window.STICKER_CATEGORIES = STICKER_CATEGORIES;
 window.STICKERS_DATA = STICKERS_DATA;
+
+// Load user-created custom stickers from localStorage
+(function loadCustomStickers() {
+  try {
+    const raw = localStorage.getItem('nocturne_custom_stickers');
+    if (raw) {
+      const saved = JSON.parse(raw);
+      if (Array.isArray(saved)) {
+        saved.reverse().forEach(s => {
+          if (s && s.id && s.img && !STICKERS_DATA.some(x => x.id === s.id)) {
+            STICKERS_DATA.unshift({
+              id: s.id,
+              category: 'custom',
+              name: s.name || 'Custom Sticker',
+              tags: ['custom', 'personal', ...(s.name ? s.name.toLowerCase().split(/\s+/) : [])],
+              img: s.img,
+              svg: `<img src="${s.img}" class="sticker-img-asset" alt="${(s.name || 'Custom Sticker').replace(/"/g, '&quot;')}" draggable="false" />`,
+              isCustom: true
+            });
+          }
+        });
+      }
+    }
+  } catch (e) {
+    console.warn('Could not load custom stickers:', e);
+  }
+})();
+
+window.addCustomSticker = function(stickerObj) {
+  if (!stickerObj || !stickerObj.img) return null;
+  const entry = {
+    id: stickerObj.id || ('custom-' + Date.now()),
+    category: 'custom',
+    name: stickerObj.name || 'Custom Sticker',
+    tags: ['custom', 'personal', ...(stickerObj.name ? stickerObj.name.toLowerCase().split(/\s+/) : [])],
+    img: stickerObj.img,
+    svg: `<img src="${stickerObj.img}" class="sticker-img-asset" alt="${(stickerObj.name || 'Custom Sticker').replace(/"/g, '&quot;')}" draggable="false" />`,
+    isCustom: true
+  };
+  STICKERS_DATA.unshift(entry);
+  try {
+    const existing = JSON.parse(localStorage.getItem('nocturne_custom_stickers') || '[]');
+    existing.unshift({ id: entry.id, name: entry.name, img: entry.img });
+    localStorage.setItem('nocturne_custom_stickers', JSON.stringify(existing));
+  } catch (e) {
+    console.warn('Could not save custom sticker to localStorage:', e);
+  }
+  return entry;
+};
+
+window.deleteCustomSticker = function(id) {
+  const idx = STICKERS_DATA.findIndex(s => s.id === id && s.isCustom);
+  if (idx !== -1) STICKERS_DATA.splice(idx, 1);
+  try {
+    const existing = JSON.parse(localStorage.getItem('nocturne_custom_stickers') || '[]');
+    const filtered = existing.filter(s => s.id !== id);
+    localStorage.setItem('nocturne_custom_stickers', JSON.stringify(filtered));
+  } catch (e) {
+    console.warn('Could not delete custom sticker:', e);
+  }
+};
 
 // Helper function to render any sticker (PNG image or SVG markup)
 window.getStickerGraphic = function(sticker) {

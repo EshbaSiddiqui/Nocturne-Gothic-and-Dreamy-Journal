@@ -470,3 +470,119 @@
   width: 55px;
   height: 55px;
 }
+
+/* ================= CUSTOM STICKER STUDIO MODAL ================= */
+.custom-sticker-studio-box {
+  background: linear-gradient(160deg, #1a1026 0%, #0d0814 100%);
+  border: 1px solid rgba(169, 147, 201, 0.35);
+  border-radius: 12px;
+  padding: 24px;
+  width: 92%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.95);
+}
+
+.custom-sticker-studio-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+@media (max-width: 640px) {
+  .custom-sticker-studio-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.custom-sticker-preview-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.custom-sticker-canvas-wrap {
+  width: 260px;
+  height: 260px;
+  border-radius: 10px;
+  border: 1px dashed rgba(169, 147, 201, 0.4);
+  background-color: #140c1f;
+  background-image:
+    linear-gradient(45deg, rgba(169, 147, 201, 0.08) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(169, 147, 201, 0.08) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(169, 147, 201, 0.08) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(169, 147, 201, 0.08) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.custom-sticker-canvas-wrap canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.custom-sticker-controls-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.custom-sticker-saved-section {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(169, 147, 201, 0.2);
+}
+
+.custom-sticker-saved-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-height: 130px;
+  overflow-y: auto;
+}
+
+.custom-saved-chip {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  background: rgba(33, 17, 47, 0.6);
+  border: 1px solid rgba(169, 147, 201, 0.28);
+  border-radius: 8px;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.custom-saved-chip img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.custom-saved-del-btn {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 120, 140, 0.6);
+  background: #2b0f1e;
+  color: #ffb3c1;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

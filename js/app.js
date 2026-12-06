@@ -87,6 +87,7 @@ class NocturneApp {
     this.initSanctuaryWidgets();
     this.initSettingsView();
     this.initMusicPlayer();
+    this.initCustomStickerStudio();
     this.initParticles();
 
     // 2. Load user settings & themes
@@ -1138,6 +1139,16 @@ window.openUniversalPicker = function(targetMode = 'editor', defaultCategory = '
     btnClose.onclick = () => { modal.style.display = 'none'; };
   }
 
+  const btnOpenStudioFromPicker = document.getElementById('btn-open-custom-sticker-picker');
+  if (btnOpenStudioFromPicker) {
+    btnOpenStudioFromPicker.onclick = () => {
+      modal.style.display = 'none';
+      if (window.openCustomStickerStudio) {
+        window.openCustomStickerStudio(targetMode);
+      }
+    };
+  }
+
   modal.onclick = (e) => {
     if (e.target === modal) modal.style.display = 'none';
   };
@@ -1306,4 +1317,273 @@ NocturneApp.prototype.initMusicPlayer = function() {
   if (stopBtn) {
     stopBtn.addEventListener('click', stopTrack);
   }
+};
+
+// ================= CUSTOM STICKER STUDIO (MAKE YOUR OWN STICKERS) =================
+NocturneApp.prototype.initCustomStickerStudio = function() {
+  const modal = document.getElementById('custom-sticker-studio-modal');
+  const closeBtn = document.getElementById('btn-close-custom-sticker-studio');
+  const fileInput = document.getElementById('custom-sticker-file-input');
+  const canvas = document.getElementById('custom-sticker-preview-canvas');
+  const nameInput = document.getElementById('custom-sticker-name-input');
+  const shapeSelect = document.getElementById('custom-sticker-shape');
+  const borderSelect = document.getElementById('custom-sticker-border');
+  const filterSelect = document.getElementById('custom-sticker-filter');
+  const savePlaceBtn = document.getElementById('btn-save-custom-sticker');
+  const saveOnlyBtn = document.getElementById('btn-save-custom-sticker-only');
+  const savedList = document.getElementById('custom-sticker-saved-list');
+
+  if (!modal || !canvas) return;
+  const ctx = canvas.getContext('2d');
+  let loadedImg = null;
+  let activeTargetMode = 'editor';
+
+  const BORDER_COLORS = {
+    white: '#f8f5ff',
+    violet: '#b87cff',
+    gold: '#d8b46a',
+    rose: '#d95b7a',
+    black: '#160f20',
+    none: null
+  };
+
+  const buildShapePath = (c, shape, pad, size) => {
+    const cx = size / 2;
+    const cy = size / 2;
+    const r = size / 2 - pad;
+    c.beginPath();
+    if (shape === 'circle') {
+      c.arc(cx, cy, r, 0, Math.PI * 2);
+    } else if (shape === 'rounded') {
+      const x = pad, y = pad, w = size - pad * 2, h = size - pad * 2, rad = 28;
+      c.moveTo(x + rad, y);
+      c.lineTo(x + w - rad, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + rad);
+      c.lineTo(x + w, y + h - rad);
+      c.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      c.lineTo(x + rad, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - rad);
+      c.lineTo(x, y + rad);
+      c.quadraticCurveTo(x, y, x + rad, y);
+    } else if (shape === 'heart') {
+      const topY = pad + r * 0.35;
+      c.moveTo(cx, size - pad - r * 0.05);
+      c.bezierCurveTo(pad - r * 0.15, cy + r * 0.25, pad + r * 0.05, pad + r * 0.05, cx, topY);
+      c.bezierCurveTo(size - pad - r * 0.05, pad + r * 0.05, size - pad + r * 0.15, cy + r * 0.25, cx, size - pad - r * 0.05);
+    } else if (shape === 'arch') {
+      const x = pad + 14, w = size - (pad + 14) * 2;
+      const archY = pad + w / 2;
+      const bottomY = size - pad;
+      c.moveTo(x, bottomY);
+      c.lineTo(x, archY);
+      c.arc(cx, archY, w / 2, Math.PI, 0, false);
+      c.lineTo(x + w, bottomY);
+      c.closePath();
+    }
+    c.closePath();
+  };
+
+  const renderPreview = () => {
+    const size = canvas.width;
+    ctx.clearRect(0, 0, size, size);
+
+    if (!loadedImg) {
+      ctx.fillStyle = '#a993c9';
+      ctx.font = '14px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Choose a picture below', size / 2, size / 2 - 6);
+      ctx.font = '12px sans-serif';
+      ctx.fillStyle = '#7e699c';
+      ctx.fillText('PNG, JPG, or WebP', size / 2, size / 2 + 16);
+      return;
+    }
+
+    const shape = shapeSelect ? shapeSelect.value : 'original';
+    const borderKey = borderSelect ? borderSelect.value : 'white';
+    const borderColor = BORDER_COLORS[borderKey];
+    const filterKey = filterSelect ? filterSelect.value : 'none';
+    const pad = 16;
+
+    const filterMap = {
+      none: 'none',
+      vintage: 'sepia(0.55) contrast(1.08) brightness(0.95)',
+      noir: 'grayscale(1) contrast(1.2)',
+      dreamy: 'hue-rotate(15deg) saturate(1.25) brightness(1.03)'
+    };
+
+    ctx.save();
+    if (shape === 'original') {
+      const avail = size - pad * 2;
+      const scale = Math.min(avail / loadedImg.width, avail / loadedImg.height);
+      const dw = loadedImg.width * scale;
+      const dh = loadedImg.height * scale;
+      const dx = (size - dw) / 2;
+      const dy = (size - dh) / 2;
+
+      if (borderColor) {
+        ctx.shadowColor = borderColor;
+        ctx.shadowBlur = 0;
+        // Draw multi-directional offset silhouette for a clean die-cut outline on transparent PNGs
+        const off = 4;
+        const offsets = [[-off,0],[off,0],[0,-off],[0,off],[-off,-off],[off,-off],[-off,off],[off,off]];
+        offsets.forEach(([ox, oy]) => {
+          ctx.save();
+          ctx.drawImage(loadedImg, dx + ox, dy + oy, dw, dh);
+          ctx.globalCompositeOperation = 'source-in';
+          ctx.restore();
+        });
+        // Simpler, crisp die-cut glow + drop shadow
+        ctx.clearRect(0, 0, size, size);
+        ctx.shadowColor = borderColor;
+        ctx.shadowBlur = 10;
+      }
+
+      ctx.filter = filterMap[filterKey] || 'none';
+      ctx.drawImage(loadedImg, dx, dy, dw, dh);
+    } else {
+      // Shape cutout: cover-crop image inside clipped shape
+      ctx.save();
+      buildShapePath(ctx, shape, pad, size);
+      ctx.clip();
+
+      const avail = size - pad * 2;
+      const scale = Math.max(avail / loadedImg.width, avail / loadedImg.height);
+      const dw = loadedImg.width * scale;
+      const dh = loadedImg.height * scale;
+      const dx = (size - dw) / 2;
+      const dy = (size - dh) / 2;
+
+      ctx.filter = filterMap[filterKey] || 'none';
+      ctx.drawImage(loadedImg, dx, dy, dw, dh);
+      ctx.restore();
+
+      if (borderColor) {
+        ctx.save();
+        buildShapePath(ctx, shape, pad, size);
+        ctx.lineWidth = 10;
+        ctx.strokeStyle = borderColor;
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+        ctx.shadowBlur = 8;
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+  };
+
+  const refreshAllStickerUIs = () => {
+    renderSavedList();
+    if (window.nocturneEditor) {
+      const drawerGrid = document.getElementById('editor-sticker-drawer-grid');
+      const activeTab = document.querySelector('.sticker-cat-btn.active');
+      const cat = activeTab ? activeTab.getAttribute('data-category') : 'all';
+      if (drawerGrid) window.nocturneEditor.renderStickerDrawer(drawerGrid, cat);
+    }
+    if (this.renderFullStickersShowcase) {
+      this.renderFullStickersShowcase();
+    }
+  };
+
+  const renderSavedList = () => {
+    if (!savedList || !window.STICKERS_DATA) return;
+    const customs = window.STICKERS_DATA.filter(s => s.isCustom);
+    savedList.innerHTML = '';
+    if (customs.length === 0) {
+      savedList.innerHTML = '<span style="font-size: 12px; color: #8c78a8;">No custom stickers yet — create your first one above!</span>';
+      return;
+    }
+    customs.forEach(s => {
+      const chip = document.createElement('div');
+      chip.className = 'custom-saved-chip';
+      chip.title = `${s.name} (Click to place)`;
+      chip.innerHTML = `<img src="${s.img}" alt="${s.name}" /><button class="custom-saved-del-btn" title="Delete custom sticker">&times;</button>`;
+      chip.addEventListener('click', (e) => {
+        if (e.target.classList.contains('custom-saved-del-btn')) {
+          e.stopPropagation();
+          if (window.deleteCustomSticker) window.deleteCustomSticker(s.id);
+          refreshAllStickerUIs();
+          this.showNotification(`Deleted ${s.name}`);
+          return;
+        }
+        placeStickerInTarget(s);
+        modal.style.display = 'none';
+      });
+      savedList.appendChild(chip);
+    });
+  };
+
+  const placeStickerInTarget = (sticker) => {
+    if (activeTargetMode === 'scrapbook' && window.nocturneScrapbook) {
+      window.nocturneScrapbook.addStickerToScrapbook(sticker);
+    } else if (window.nocturneEditor) {
+      window.nocturneEditor.addStickerToCanvas(sticker);
+    }
+    if (window.nocturneAudio) window.nocturneAudio.playStickerPop();
+    this.showNotification(`Placed ${sticker.name} ✦`);
+  };
+
+  const saveCurrentSticker = (andPlace) => {
+    if (!loadedImg) {
+      this.showNotification('Please choose a picture first 📷');
+      return;
+    }
+    const name = (nameInput && nameInput.value.trim()) || 'My Custom Sticker';
+    const dataUrl = canvas.toDataURL('image/png');
+    const created = window.addCustomSticker ? window.addCustomSticker({ name, img: dataUrl }) : null;
+    if (created) {
+      refreshAllStickerUIs();
+      if (andPlace) {
+        placeStickerInTarget(created);
+        modal.style.display = 'none';
+      } else {
+        this.showNotification(`Saved "${created.name}" to My Custom Stickers ✨`);
+      }
+    }
+  };
+
+  if (fileInput) {
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          loadedImg = img;
+          if (nameInput && !nameInput.value.trim()) {
+            nameInput.value = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ').slice(0, 28);
+          }
+          renderPreview();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+  }
+
+  [shapeSelect, borderSelect, filterSelect].forEach(el => {
+    if (el) el.addEventListener('change', renderPreview);
+  });
+
+  if (savePlaceBtn) savePlaceBtn.addEventListener('click', () => saveCurrentSticker(true));
+  if (saveOnlyBtn) saveOnlyBtn.addEventListener('click', () => saveCurrentSticker(false));
+  if (closeBtn) closeBtn.addEventListener('click', () => { modal.style.display = 'none'; });
+  modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+
+  window.openCustomStickerStudio = (targetMode = 'editor') => {
+    activeTargetMode = targetMode;
+    modal.style.display = 'flex';
+    renderPreview();
+    renderSavedList();
+  };
+
+  const btnEditor = document.getElementById('btn-open-custom-sticker-editor');
+  if (btnEditor) btnEditor.addEventListener('click', () => window.openCustomStickerStudio('editor'));
+
+  const btnScrap = document.getElementById('btn-open-custom-sticker-scrapbook');
+  if (btnScrap) btnScrap.addEventListener('click', () => window.openCustomStickerStudio('scrapbook'));
+
+  const btnShowcase = document.getElementById('btn-open-custom-sticker-showcase');
+  if (btnShowcase) btnShowcase.addEventListener('click', () => window.openCustomStickerStudio('editor'));
 };
