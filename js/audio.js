@@ -349,37 +349,68 @@ class NocturneAudioEngine {
     bellOvertone.stop(t + 0.85);
   }
 
-  // --- Sticker Placement Pop Sound ---
+  // --- Sticker Placement Peel & Pop Sound ---
   playStickerPop() {
     this.initContext();
     if (!this.ctx) return;
-    const t = this.ctx.currentTime;
 
-    // Bubbly pop: short sine burst + pitch drop
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(680 + Math.random() * 180, t);
-    osc.frequency.exponentialRampToValueAtTime(280, t + 0.08);
-    gain.gain.setValueAtTime(0.32, t);
-    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
-    osc.connect(gain);
-    gain.connect(this.masterGain);
-    osc.start(t);
-    osc.stop(t + 0.11);
+    const trigger = () => {
+      const t = this.ctx.currentTime;
 
-    // Second harmonic sparkle
-    const osc2 = this.ctx.createOscillator();
-    const gain2 = this.ctx.createGain();
-    osc2.type = 'triangle';
-    osc2.frequency.setValueAtTime(1200 + Math.random() * 300, t);
-    osc2.frequency.exponentialRampToValueAtTime(500, t + 0.06);
-    gain2.gain.setValueAtTime(0.15, t);
-    gain2.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
-    osc2.connect(gain2);
-    gain2.connect(this.masterGain);
-    osc2.start(t);
-    osc2.stop(t + 0.08);
+      // 1. Crisp paper-peel swish (bandpass noise burst)
+      const peelLen = Math.floor(this.ctx.sampleRate * 0.06);
+      const peelBuf = this.ctx.createBuffer(1, peelLen, this.ctx.sampleRate);
+      const peelData = peelBuf.getChannelData(0);
+      for (let i = 0; i < peelLen; i++) {
+        peelData[i] = (Math.random() * 2 - 1) * Math.sin((i / peelLen) * Math.PI);
+      }
+      const peelSrc = this.ctx.createBufferSource();
+      peelSrc.buffer = peelBuf;
+      const peelFilter = this.ctx.createBiquadFilter();
+      peelFilter.type = 'bandpass';
+      peelFilter.frequency.setValueAtTime(2400, t);
+      peelFilter.Q.setValueAtTime(1.5, t);
+      const peelGain = this.ctx.createGain();
+      peelGain.gain.setValueAtTime(0.35, t);
+      peelGain.gain.exponentialRampToValueAtTime(0.01, t + 0.06);
+      peelSrc.connect(peelFilter);
+      peelFilter.connect(peelGain);
+      peelGain.connect(this.masterGain);
+      peelSrc.start(t);
+
+      // 2. Tactile sticker press pop (sine sweep)
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(520 + Math.random() * 140, t + 0.02);
+      osc.frequency.exponentialRampToValueAtTime(920, t + 0.06);
+      osc.frequency.exponentialRampToValueAtTime(320, t + 0.13);
+      gain.gain.setValueAtTime(0.48, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+      osc.connect(gain);
+      gain.connect(this.masterGain);
+      osc.start(t + 0.02);
+      osc.stop(t + 0.15);
+
+      // 3. Soft gothic sparkle overtone
+      const osc2 = this.ctx.createOscillator();
+      const gain2 = this.ctx.createGain();
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(1350 + Math.random() * 250, t + 0.03);
+      osc2.frequency.exponentialRampToValueAtTime(780, t + 0.11);
+      gain2.gain.setValueAtTime(0.22, t + 0.03);
+      gain2.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+      osc2.connect(gain2);
+      gain2.connect(this.masterGain);
+      osc2.start(t + 0.03);
+      osc2.stop(t + 0.13);
+    };
+
+    if (this.ctx.state === 'suspended') {
+      this.ctx.resume().then(trigger).catch(() => {});
+    } else {
+      trigger();
+    }
   }
 
   // --- Washi Tape Peel Sound ---
