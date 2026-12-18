@@ -165,6 +165,30 @@ class NocturneApp {
     document.body.className = `theme-${theme}`;
     const themeSelect = document.getElementById('settings-theme-select');
     if (themeSelect) themeSelect.value = theme;
+
+    const customVars = ['--bg-primary', '--bg-secondary', '--bg-surface', '--bg-card', '--bg-card-hover', '--color-purple', '--color-lavender', '--text-secondary', '--border-ornate', '--border-glowing'];
+    if (theme === 'custom') {
+      const c = this.userSettings.customTheme || { bg: '#0B0812', surface: '#21112F', accent: '#542A80', glow: '#A993C9' };
+      const hexToRgba = (hex, a) => {
+        const h = hex.replace('#', '');
+        const r = parseInt(h.substring(0, 2), 16) || 0;
+        const g = parseInt(h.substring(2, 4), 16) || 0;
+        const b = parseInt(h.substring(4, 6), 16) || 0;
+        return `rgba(${r}, ${g}, ${b}, ${a})`;
+      };
+      document.body.style.setProperty('--bg-primary', c.bg);
+      document.body.style.setProperty('--bg-secondary', c.surface);
+      document.body.style.setProperty('--bg-surface', c.surface);
+      document.body.style.setProperty('--bg-card', hexToRgba(c.surface, 0.82));
+      document.body.style.setProperty('--bg-card-hover', hexToRgba(c.surface, 0.94));
+      document.body.style.setProperty('--color-purple', c.accent);
+      document.body.style.setProperty('--color-lavender', c.glow);
+      document.body.style.setProperty('--text-secondary', c.glow);
+      document.body.style.setProperty('--border-ornate', hexToRgba(c.glow, 0.28));
+      document.body.style.setProperty('--border-glowing', hexToRgba(c.glow, 0.58));
+    } else {
+      customVars.forEach(v => document.body.style.removeProperty(v));
+    }
   }
 
   updateUserGreeting() {
@@ -776,6 +800,47 @@ class NocturneApp {
       });
     }
 
+    // Custom Theme Builder Pickers & Quick Shade Swatches
+    const bgPicker = document.getElementById('custom-theme-bg');
+    const surfPicker = document.getElementById('custom-theme-surface');
+    const accPicker = document.getElementById('custom-theme-accent');
+    const glowPicker = document.getElementById('custom-theme-glow');
+    const applyCustomBtn = document.getElementById('btn-apply-custom-theme');
+
+    if (this.userSettings.customTheme) {
+      if (bgPicker) bgPicker.value = this.userSettings.customTheme.bg || '#0B0812';
+      if (surfPicker) surfPicker.value = this.userSettings.customTheme.surface || '#21112F';
+      if (accPicker) accPicker.value = this.userSettings.customTheme.accent || '#542A80';
+      if (glowPicker) glowPicker.value = this.userSettings.customTheme.glow || '#A993C9';
+    }
+
+    const applyCustomFromPickers = () => {
+      this.userSettings.customTheme = {
+        bg: bgPicker ? bgPicker.value : '#0B0812',
+        surface: surfPicker ? surfPicker.value : '#21112F',
+        accent: accPicker ? accPicker.value : '#542A80',
+        glow: glowPicker ? glowPicker.value : '#A993C9'
+      };
+      this.userSettings.theme = 'custom';
+      this.applyTheme('custom');
+      this.saveSettings();
+      this.showNotification('Custom gothic palette applied ✦');
+    };
+
+    if (applyCustomBtn) {
+      applyCustomBtn.addEventListener('click', applyCustomFromPickers);
+    }
+
+    document.querySelectorAll('.theme-swatch-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        if (bgPicker) bgPicker.value = pill.dataset.bg;
+        if (surfPicker) surfPicker.value = pill.dataset.surface;
+        if (accPicker) accPicker.value = pill.dataset.accent;
+        if (glowPicker) glowPicker.value = pill.dataset.glow;
+        applyCustomFromPickers();
+      });
+    });
+
     const nicknameInput = document.getElementById('settings-nickname-input');
     if (nicknameInput) {
       nicknameInput.value = this.userSettings.nickname;
@@ -1317,6 +1382,67 @@ NocturneApp.prototype.initMusicPlayer = function() {
   if (stopBtn) {
     stopBtn.addEventListener('click', stopTrack);
   }
+
+  // Saved Music Playlist (Bookmarks)
+  const PLAYLIST_KEY = 'nocturne_music_playlist';
+  const titleInput = document.getElementById('music-track-title-input');
+  const saveTrackBtn = document.getElementById('btn-music-save-track');
+  const playlistEl = document.getElementById('music-saved-playlist');
+
+  const getPlaylist = () => {
+    try { return JSON.parse(localStorage.getItem(PLAYLIST_KEY) || '[]'); } catch (e) { return []; }
+  };
+  const setPlaylist = (list) => {
+    try { localStorage.setItem(PLAYLIST_KEY, JSON.stringify(list)); } catch (e) {}
+  };
+
+  const renderPlaylist = () => {
+    if (!playlistEl) return;
+    const list = getPlaylist();
+    playlistEl.innerHTML = '';
+    if (list.length === 0) {
+      playlistEl.innerHTML = '<div style="font-size:11px; color:#8c78a8; text-align:center; padding:4px;">No saved links yet — save a favorite track above ✦</div>';
+      return;
+    }
+    list.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'music-playlist-item';
+      const icon = item.url.includes('spotify') ? '🟢' : (item.url.includes('soundcloud') ? '🟠' : '▶️');
+      row.innerHTML = `<span class="music-playlist-item-title">${icon} ${(item.title || 'Saved Track').replace(/</g, '&lt;')}</span><button class="music-playlist-del-btn" title="Remove">✕</button>`;
+      row.addEventListener('click', (e) => {
+        if (e.target.classList.contains('music-playlist-del-btn')) {
+          e.stopPropagation();
+          setPlaylist(getPlaylist().filter(t => t.id !== item.id));
+          renderPlaylist();
+          return;
+        }
+        urlInput.value = item.url;
+        loadTrack();
+      });
+      playlistEl.appendChild(row);
+    });
+  };
+
+  if (saveTrackBtn) {
+    saveTrackBtn.addEventListener('click', () => {
+      const raw = urlInput.value.trim();
+      if (!parseEmbedUrl(raw)) {
+        this.showNotification('Paste a valid YouTube, SoundCloud, or Spotify link first 🎵');
+        return;
+      }
+      const title = (titleInput && titleInput.value.trim()) || 'Saved Track #' + (getPlaylist().length + 1);
+      const list = getPlaylist();
+      if (!list.some(t => t.url === raw)) {
+        list.unshift({ id: 'trk-' + Date.now(), title, url: raw });
+        setPlaylist(list);
+      }
+      if (titleInput) titleInput.value = '';
+      renderPlaylist();
+      this.showNotification(`Saved "${title}" to playlist ✦`);
+    });
+  }
+
+  renderPlaylist();
 };
 
 // ================= CUSTOM STICKER STUDIO (MAKE YOUR OWN STICKERS) =================

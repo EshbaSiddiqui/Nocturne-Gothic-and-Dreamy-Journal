@@ -395,19 +395,22 @@ class NocturneDB {
     const thoughts = await this.getAllThoughts();
 
     let customStickers = [];
+    let musicPlaylist = [];
     try {
       customStickers = JSON.parse(localStorage.getItem('nocturne_custom_stickers') || '[]');
+      musicPlaylist = JSON.parse(localStorage.getItem('nocturne_music_playlist') || '[]');
     } catch (e) {}
 
     const data = {
-      version: 2,
+      version: 3,
       appName: 'Nocturne',
       exportedAt: new Date().toISOString(),
       entries,
       scrapbooks,
       futureLetters,
       thoughts,
-      customStickers
+      customStickers,
+      musicPlaylist
     };
     return JSON.stringify(data, null, 2);
   }
@@ -451,6 +454,21 @@ class NocturneDB {
         localStorage.setItem('nocturne_custom_stickers', JSON.stringify(existing));
       } catch (e) {
         console.warn('Could not import custom stickers:', e);
+      }
+    }
+    if (Array.isArray(data.musicPlaylist)) {
+      try {
+        const existingPl = JSON.parse(localStorage.getItem('nocturne_music_playlist') || '[]');
+        const seenPl = new Set(existingPl.map(t => t.url));
+        data.musicPlaylist.forEach(t => {
+          if (t && t.url && !seenPl.has(t.url)) {
+            existingPl.push({ id: t.id || ('trk-' + Date.now()), title: t.title || 'Saved Track', url: t.url });
+            seenPl.add(t.url);
+          }
+        });
+        localStorage.setItem('nocturne_music_playlist', JSON.stringify(existingPl));
+      } catch (e) {
+        console.warn('Could not import music playlist:', e);
       }
     }
     return true;

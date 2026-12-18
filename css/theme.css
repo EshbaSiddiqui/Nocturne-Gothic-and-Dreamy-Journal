@@ -179,6 +179,159 @@ body.theme-neon-noir .nav-item.active {
   box-shadow: inset 0 0 12px rgba(139, 0, 255, 0.2), 2px 0 12px rgba(139, 0, 255, 0.3);
 }
 
+/* 8. Charcoal & Dark Pewter (Black & Grey) */
+body.theme-charcoal-pewter {
+  --bg-primary: #0D0E11;
+  --bg-secondary: #16181D;
+  --bg-surface: #21242B;
+  --bg-card: rgba(33, 36, 43, 0.82);
+  --bg-card-hover: rgba(45, 49, 58, 0.92);
+  --color-purple: #4A4E59;
+  --color-lavender: #A3A9B8;
+  --color-moonlight: #ECEEF2;
+  --border-ornate: rgba(163, 169, 184, 0.28);
+  --border-glowing: rgba(203, 208, 220, 0.55);
+  --text-primary: #ECEEF2;
+  --text-secondary: #A3A9B8;
+  --text-muted: #6C7280;
+}
+
+/* 9. Velvet Black & Onyx (Monochrome Black/Grey) */
+body.theme-velvet-onyx {
+  --bg-primary: #040405;
+  --bg-secondary: #0C0D10;
+  --bg-surface: #15161A;
+  --bg-card: rgba(21, 22, 26, 0.9);
+  --bg-card-hover: rgba(32, 34, 40, 0.95);
+  --color-purple: #363942;
+  --color-lavender: #B8BCC7;
+  --color-moonlight: #F3F4F6;
+  --border-ornate: rgba(184, 188, 199, 0.22);
+  --border-glowing: rgba(220, 224, 232, 0.5);
+  --text-primary: #F3F4F6;
+  --text-secondary: #B8BCC7;
+  --text-muted: #707480;
+}
+
+/* 10. Gunmetal & Silver Slate (Cool Grey) */
+body.theme-gunmetal-slate {
+  --bg-primary: #0B0F12;
+  --bg-secondary: #151C21;
+  --bg-surface: #1F2830;
+  --bg-card: rgba(31, 40, 48, 0.82);
+  --bg-card-hover: rgba(42, 54, 64, 0.92);
+  --color-purple: #425361;
+  --color-lavender: #9EB1BF;
+  --color-moonlight: #E8EFF5;
+  --border-ornate: rgba(158, 177, 191, 0.28);
+  --border-glowing: rgba(188, 208, 222, 0.55);
+  --text-primary: #E8EFF5;
+  --text-secondary: #9EB1BF;
+  --text-muted: #687B8A;
+}
+
+/* 11. Oxblood & Sanguine (Dark Red) */
+body.theme-oxblood-sanguine {
+  --bg-primary: #0C0304;
+  --bg-secondary: #1A0608;
+  --bg-surface: #2B090D;
+  --bg-card: rgba(43, 9, 13, 0.82);
+  --bg-card-hover: rgba(61, 13, 19, 0.92);
+  --color-purple: #7D111C;
+  --color-lavender: #E08E97;
+  --color-moonlight: #FCEBED;
+  --border-ornate: rgba(224, 142, 151, 0.28);
+  --border-glowing: rgba(235, 160, 168, 0.55);
+  --text-primary: #FCEBED;
+  --text-secondary: #E08E97;
+  --text-muted: #8F4951;
+}
+
+/* 12. Black Cherry & Merlot (Deep Wine Red) */
+body.theme-black-cherry {
+  --bg-primary: #0F050A;
+  --bg-secondary: #1F0B15;
+  --bg-surface: #331122;
+  --bg-card: rgba(51, 17, 34, 0.8);
+  --bg-card-hover: rgba(69, 22, 46, 0.92);
+  --color-purple: #6E143B;
+  --color-lavender: #D696B2;
+  --color-moonlight: #FAF0F5;
+  --border-ornate: rgba(214, 150, 178, 0.28);
+  --border-glowing: rgba(230, 175, 198, 0.55);
+  --text-primary: #FAF0F5;
+  --text-secondary: #D696B2;
+  --text-muted: #8C506B;
+}
+
+/* 13. Tyrian & Byzantium (Deep Rich Purple) */
+body.theme-tyrian-byzantium {
+  --bg-primary: #0D0512;
+  --bg-secondary: #1C0A26;
+  --bg-surface: #2E113D;
+  --bg-card: rgba(46, 17, 61, 0.8);
+  --bg-card-hover: rgba(64, 24, 84, 0.92);
+  --color-purple: #6A1B82;
+  --color-lavender: #D29CE8;
+  --color-moonlight: #F7ECFC;
+  --border-ornate: rgba(210, 156, 232, 0.3);
+  --border-glowing: rgba(224, 180, 242, 0.6);
+  --text-primary: #F7ECFC;
+  --text-secondary: #D29CE8;
+  --text-muted: #8A5B9E;
+}
+
+/* 14. Amethyst & Wisteria (Soft Dreamy Purple) */
+body.theme-amethyst-wisteria {
+  --bg-primary: #110E1C;
+  --bg-secondary: #1F1933;
+  --bg-surface: #2E254D;
+  --bg-card: rgba(46, 37, 77, 0.78);
+  --bg-card-hover: rgba(60, 48, 99, 0.9);
+  --color-purple: #6E52A8;
+  --color-lavender: #C6B7EB;
+  --color-moonlight: #F3EFFC;
+  --border-ornate: rgba(198, 183, 235, 0.3);
+  --border-glowing: rgba(214, 202, 245, 0.6);
+  --text-primary: #F3EFFC;
+  --text-secondary: #C6B7EB;
+  --text-muted: #8375A8;
+}
+
+/* 15. Midnight Navy & Sapphire (Dark Blue) */
+body.theme-midnight-navy {
+  --bg-primary: #020A15;
+  --bg-secondary: #050E1F;
+  --bg-surface: #0D1B3D;
+  --bg-card: rgba(13, 27, 61, 0.8);
+  --bg-card-hover: rgba(20, 40, 80, 0.92);
+  --color-purple: #1B2A6D;
+  --color-lavender: #8EB2E8;
+  --color-moonlight: #EBF2FC;
+  --border-ornate: rgba(142, 178, 232, 0.28);
+  --border-glowing: rgba(168, 198, 242, 0.55);
+  --text-primary: #EBF2FC;
+  --text-secondary: #8EB2E8;
+  --text-muted: #5673A3;
+}
+
+/* 16. Dark Forest Emerald (Dark Green) */
+body.theme-emerald-abyss {
+  --bg-primary: #08120E;
+  --bg-secondary: #10211A;
+  --bg-surface: #18392B;
+  --bg-card: rgba(24, 57, 43, 0.8);
+  --bg-card-hover: rgba(31, 74, 55, 0.92);
+  --color-purple: #0A5C36;
+  --color-lavender: #87C7A5;
+  --color-moonlight: #EBF7F0;
+  --border-ornate: rgba(135, 199, 165, 0.28);
+  --border-glowing: rgba(158, 217, 185, 0.55);
+  --text-primary: #EBF7F0;
+  --text-secondary: #87C7A5;
+  --text-muted: #53876C;
+}
+
 /* ================= GLOBAL RESETS & SCROLLBAR ================= */
 * {
   box-sizing: border-box;

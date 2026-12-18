@@ -7,13 +7,13 @@
   <meta name="description" content="A gothic, dreamy, dark-purple and black digital diary to write about your daily life, decorate pages, add stickers and wax seals, and collect memories.">
 
   <!-- Gothic & Aesthetic Stylesheets -->
-  <link rel="stylesheet" href="css/theme.css?v=2.8">
-  <link rel="stylesheet" href="css/style.css?v=2.8">
-  <link rel="stylesheet" href="css/editor.css?v=2.8">
-  <link rel="stylesheet" href="css/stickers.css?v=2.8">
-  <link rel="stylesheet" href="css/scrapbook.css?v=2.8">
-  <link rel="stylesheet" href="css/calendar.css?v=2.8">
-  <link rel="stylesheet" href="css/lock.css?v=2.8">
+  <link rel="stylesheet" href="css/theme.css?v=3.0">
+  <link rel="stylesheet" href="css/style.css?v=3.0">
+  <link rel="stylesheet" href="css/editor.css?v=3.0">
+  <link rel="stylesheet" href="css/stickers.css?v=3.0">
+  <link rel="stylesheet" href="css/scrapbook.css?v=3.0">
+  <link rel="stylesheet" href="css/calendar.css?v=3.0">
+  <link rel="stylesheet" href="css/lock.css?v=3.0">
 </head>
 <body class="theme-royal-plum lace-subtle-overlay">
 
@@ -582,12 +582,57 @@
                 <div class="settings-label-desc">Choose your preferred dark sanctuary atmosphere and accent hues.</div>
               </div>
               <select id="settings-theme-select" class="toolbar-select">
-                <option value="royal-plum">Royal Plum (#21112F & #542A80)</option>
-                <option value="midnight">Midnight Obsidian (#0B0812)</option>
+                <option value="royal-plum">Royal Plum (Purple &amp; Midnight)</option>
+                <option value="tyrian-byzantium">Tyrian &amp; Byzantium (Deep Purple)</option>
+                <option value="amethyst-wisteria">Amethyst &amp; Wisteria (Soft Purple)</option>
                 <option value="moonlit-lavender">Moonlit Lavender (#A993C9)</option>
-                <option value="antique-sepia">Antique Sepia (Vintage Dark Academia)</option>
-                <option value="blood-velvet">Blood Velvet (#75173B Crimson)</option>
+                <option value="neon-noir">Neon Noir (Electric Purple)</option>
+                <option value="midnight">Midnight Obsidian (#0B0812)</option>
+                <option value="pure-black">Pure Abyss (Absolute Black)</option>
+                <option value="velvet-onyx">Velvet Black &amp; Onyx (Black/Grey)</option>
+                <option value="charcoal-pewter">Charcoal &amp; Dark Pewter (Grey)</option>
+                <option value="gunmetal-slate">Gunmetal &amp; Silver Slate (Cool Grey)</option>
+                <option value="blood-velvet">Blood Velvet (Crimson)</option>
+                <option value="oxblood-sanguine">Oxblood &amp; Sanguine (Dark Red)</option>
+                <option value="black-cherry">Black Cherry &amp; Merlot (Wine Red)</option>
+                <option value="midnight-navy">Midnight Navy &amp; Sapphire (Dark Blue)</option>
+                <option value="emerald-abyss">Dark Forest Emerald (Dark Green)</option>
+                <option value="antique-sepia">Antique Sepia (Dark Academia)</option>
+                <option value="custom">✨ Custom Palette (Customize Below)</option>
               </select>
+            </div>
+
+            <div id="custom-theme-builder-box" class="custom-theme-builder-box">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                <span style="font-size: 13px; font-weight: 600; color: var(--text-primary);">🎨 Customize Your Own Palette</span>
+                <button id="btn-apply-custom-theme" class="gothic-btn btn-xs">Apply Custom Colors ✦</button>
+              </div>
+              <div class="custom-theme-pickers-grid">
+                <label class="custom-theme-picker-item">
+                  <span>Background</span>
+                  <input type="color" id="custom-theme-bg" value="#0B0812" />
+                </label>
+                <label class="custom-theme-picker-item">
+                  <span>Surface / Cards</span>
+                  <input type="color" id="custom-theme-surface" value="#21112F" />
+                </label>
+                <label class="custom-theme-picker-item">
+                  <span>Accent / Buttons</span>
+                  <input type="color" id="custom-theme-accent" value="#542A80" />
+                </label>
+                <label class="custom-theme-picker-item">
+                  <span>Highlight / Glow</span>
+                  <input type="color" id="custom-theme-glow" value="#A993C9" />
+                </label>
+              </div>
+              <div class="custom-theme-swatches-row">
+                <span style="font-size: 11px; color: var(--text-secondary);">Quick Shade Presets:</span>
+                <button type="button" class="theme-swatch-pill" data-bg="#040405" data-surface="#15161A" data-accent="#363942" data-glow="#B8BCC7"><span class="theme-swatch-dot" style="background:#363942;"></span>Onyx &amp; Grey</button>
+                <button type="button" class="theme-swatch-pill" data-bg="#0C0304" data-surface="#2B090D" data-accent="#7D111C" data-glow="#E08E97"><span class="theme-swatch-dot" style="background:#7D111C;"></span>Oxblood Red</button>
+                <button type="button" class="theme-swatch-pill" data-bg="#0D0512" data-surface="#2E113D" data-accent="#6A1B82" data-glow="#D29CE8"><span class="theme-swatch-dot" style="background:#6A1B82;"></span>Tyrian Purple</button>
+                <button type="button" class="theme-swatch-pill" data-bg="#020A15" data-surface="#0D1B3D" data-accent="#1B2A6D" data-glow="#8EB2E8"><span class="theme-swatch-dot" style="background:#1B2A6D;"></span>Midnight Navy</button>
+                <button type="button" class="theme-swatch-pill" data-bg="#08120E" data-surface="#18392B" data-accent="#0A5C36" data-glow="#87C7A5"><span class="theme-swatch-dot" style="background:#0A5C36;"></span>Forest Emerald</button>
+              </div>
             </div>
 
             <div class="settings-row">
@@ -692,15 +737,15 @@
   <div id="app-toast-notification" class="app-toast-notification">Whispering changes...</div>
 
   <!-- Application Logic Modules -->
-  <script src="js/stickers-data.js?v=2.9"></script>
-  <script src="js/db.js?v=2.9"></script>
-  <script src="js/audio.js?v=2.9"></script>
-  <script src="js/moon.js?v=2.9"></script>
-  <script src="js/editor.js?v=2.9"></script>
-  <script src="js/scrapbook.js?v=2.9"></script>
-  <script src="js/calendar.js?v=2.9"></script>
-  <script src="js/future-vault.js?v=2.9"></script>
-  <script src="js/app.js?v=2.9"></script>
+  <script src="js/stickers-data.js?v=3.0"></script>
+  <script src="js/db.js?v=3.0"></script>
+  <script src="js/audio.js?v=3.0"></script>
+  <script src="js/moon.js?v=3.0"></script>
+  <script src="js/editor.js?v=3.0"></script>
+  <script src="js/scrapbook.js?v=3.0"></script>
+  <script src="js/calendar.js?v=3.0"></script>
+  <script src="js/future-vault.js?v=3.0"></script>
+  <script src="js/app.js?v=3.0"></script>
 
   <!-- ================= MULTI-USER SANCTUARY SWITCHER MODAL ================= -->
   <div id="user-sanctuary-modal" class="gothic-modal-backdrop">
@@ -767,15 +812,20 @@
     </div>
     <div class="music-player-body">
       <div class="music-url-row">
-        <input type="text" id="music-embed-url-input" class="gothic-text-input music-url-input" placeholder="Paste YouTube or SoundCloud link..." />
+        <input type="text" id="music-embed-url-input" class="gothic-text-input music-url-input" placeholder="Paste YouTube, SoundCloud, or Spotify link..." />
         <button id="btn-music-load" class="gothic-btn btn-xs" title="Load &amp; Play Link">▶</button>
         <label for="music-file-upload" class="gothic-btn btn-xs btn-outline" style="cursor: pointer; margin: 0;" title="Upload MP3 / Audio File">📁</label>
         <input type="file" id="music-file-upload" accept="audio/*" style="display: none;" />
         <button id="btn-music-stop" class="gothic-btn btn-xs btn-outline" title="Stop">⏹</button>
       </div>
-      <div id="music-embed-container" class="music-embed-container">
-        <div class="music-empty-hint">Paste a YouTube / SoundCloud link and press ▶, or click 📁 to upload your own MP3</div>
+      <div class="music-playlist-save-row">
+        <input type="text" id="music-track-title-input" class="gothic-text-input music-url-input" placeholder="Track name (e.g. Still With You)..." maxlength="40" />
+        <button id="btn-music-save-track" class="gothic-btn btn-xs btn-outline" title="Save link to playlist">+ Save</button>
       </div>
+      <div id="music-embed-container" class="music-embed-container">
+        <div class="music-empty-hint">Paste a YouTube / SoundCloud / Spotify link and press ▶, or click 📁 to upload your own MP3</div>
+      </div>
+      <div id="music-saved-playlist" class="music-saved-playlist"></div>
     </div>
   </div>
 
